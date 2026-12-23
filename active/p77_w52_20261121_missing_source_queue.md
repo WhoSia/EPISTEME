@@ -1,5 +1,7 @@
 # EPISTEME-P77 W52 — Missing Source Queue
 
+> **Canonical ledger (synced 2026-12-23):** literature missing items are tracked in Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view); this file remains the historical EPISTEME source queue.
+
 2026-11-21 KST. Scope: W53 Figure 2E source-route feasibility first; carry earlier debts without treating an accessed web copy as Drive custody.
 
 | Priority | Missing in targeted Drive check or unresolved provenance | Decision use |
@@ -13,3 +15,9 @@
 | 2 | Sundaram Zenodo archive bytes and accession-to-query map; Ikeda Table 4 original MetaSRA input; Bernstein et al. (2017) publisher PDF and version-fixed environment | Reusable technical evidence debts. W51 [full queue](p77_w51_20261113_cellosaurus_accession_replay_and_code_study.md#5-literature-and-material-acquisition-queue) documents other W51 references. |
 
 Removed from missing PDF rows: [Zulueta-Coarasa](https://drive.google.com/file/d/15iox0GN769EY6yfV1fNCZowVH_C_nn4s/view), [Ikeda](https://drive.google.com/file/d/1Dz-IFOL-GVshMGqytbFgi_OuY01g1XCn/view), and [Liu et al. (author proof)](https://drive.google.com/file/d/1zTodyl1811rm4nVLwK209d3m9vvV41ff/view). [Moore original](https://drive.google.com/file/d/1RH6K2XEptsxEd4zu-kHVIdRy7rFV6GKa/view) is held. The W52 public listing/metadata receipt is held separately from TIFF or Zarr pixel bytes.
+
+## 2026-12-23 Drive-ledger sync status
+
+- Gehrels et al. (2023) and Ambroset et al. (2026) main/supporting PDFs → ACQUIRED (`10_PAPERS` `1jh_k4JQobUd5L0nZZQlsnvNsWaYftVec`, `1wFy-hgWJPL6Fv9o9eHqc9gKOES0NC5hD`; `11_SUPPLEMENTARY_MATERIALS` `1B8ApKJ-ZZ6OgYjA68RGo4KQlxWSBOGlT`, `1u_QJ8UejKit-hhE_N3Llqat2EVhNJKkK`).
+- Schmied et al. (2024) checklists → Drive ledger [047]; Long et al. (2026) → [048].
+- Remaining rows (manifests, source-run records, Zenodo data, MetaSRA code/input, PNNL datasets) are data/evidence, not literature.

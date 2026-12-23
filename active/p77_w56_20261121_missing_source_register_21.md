@@ -1,5 +1,7 @@
 # P77 W56 — Current missing-source register: 21 evidence lines, audited 2026-11-21
 
+> **Canonical ledger (synced 2026-12-23):** literature missing items are tracked in the single Research OS Google Drive ledger [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This W56 register remains the EPISTEME source/evidence queue (data, manifests, and version witnesses are not literature).
+
 **Current total: 21 ledger lines**; separate *original PDFs absent from Drive* from *specific historical run/manifests unlocated* and *public but not archived*. This supersedes the W55 **active** count of 23; W55's historical 23 is preserved as the state at that date. [Canonical Notion register](https://app.notion.com/p/41eef561cf92813caa0de210e2c49385).
 
 **Later custody readback:** The original PDFs are currently in the Research OS 10_PAPERS literature commons, not in the empty W56 project folder. Original IDs and sizes are unchanged.
@@ -52,3 +54,9 @@
 2. For **EPISTEME's founding independent causal identity**, F06–F07 + A04 dominate only if a dated real adoption event, treatment, same-unit hypothesis testing and equal-budget non-AI comparator can be obtained. More TIFF/Zarr visibility counts alone are not a promotion criterion.
 3. A05–A06, A08, A10 clarify real metadata-analysis version/cell integrity; these are worthwhile **technical** studies, but even complete success would not identify Z→A→T.
 4. B10/B11 are strong non-AI baselines; acquire only with priority after the causal access gate, not to inflate PDF intake. P77 ongoing, P78/PAPER HOLD.
+
+## 2026-12-23 Drive-ledger sync status
+
+- **Literature items → Drive ledger:** Davis & Meltzer (2007) GEOquery → [045]; Rolland et al. (2015) → [046]; Schmied et al. (2024) checklists → [047] (also listed in the W52/W53 queues); Long et al. (2026) → [048].
+- **ACQUIRED:** B10 Courtot et al. (2022) BioSamples `10_PAPERS` `1E8dOqkZjtzXS91rEpEHlj0zDdq2lPYkp`; B11 DataSHaPER (Fortier et al. 2011) `10_PAPERS` `1k7XVnXK-Rp3m94Oh6RK0xTUYZnpNPZHs`; B11 Maelstrom (Fortier et al. 2017) `10_PAPERS` `1GUHYLt_clAEsQSNMspN-HDcxsL6zyNcj`; A08 Sundaram et al. (2026) paper `10_PAPERS` `1yB1uCs70TCO64tBzzuF7ziKoGEfC7k2M`. W52/W53 Gehrels et al. (2023) and Ambroset et al. (2026) main/supporting PDFs are held (`10_PAPERS` `1jh_k4JQobUd5L0nZZQlsnvNsWaYftVec`, `1wFy-hgWJPL6Fv9o9eHqc9gKOES0NC5hD`; `11_SUPPLEMENTARY_MATERIALS` `1B8ApKJ-ZZ6OgYjA68RGo4KQlxWSBOGlT`, `1u_QJ8UejKit-hhE_N3Llqat2EVhNJKkK`).
+- **Non-literature (stay in this register):** F01–F07, A02/A04/A05/A06/A08 join/A09 supplement/A10/A12, B04–B06 data, and the data portions of B10/B11.
