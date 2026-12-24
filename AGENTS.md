@@ -7,6 +7,18 @@ and `workflow/RESTART_GIGASCIENCE_AUDIT.md` (18-item register) before
 substantive work. `workflow/PAPER_INCUBATION_PIPELINE.md` holds the prototype
 kill gates. These are procedure documents; GOVERNANCE.md and this file bind.
 
+## Owner corrections that bind alongside the workflow
+- Argue first, cite as ground: EPISTEME is not a meta-analysis. State our own claim and put pressure on it; papers are attacked and borrowed from, not authority (owner, 2026-09-19).
+- Names carry no ceremony: no "Protocol Freeze"-style wording in a stage name (owner, 2026-09-19). Use the P-number and a plain descriptive name.
+- A failed or incomplete run is never re-run on its old commit SHA; make a new commit and a new run (owner, 2026-09-19).
+- Keep only active code in `src`; retire superseded files to Drive with a backlink (owner, 2026-10-08).
+- Read sources as if you do not know them: a transformer over-reads and mistakes skimming for knowing (owner, 2026-09-18). Read fully, keep the reading record, label PARTIAL when partial.
+
+## Code defaults (owner direction, 2026-12-25)
+- Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
+- Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
+- Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
