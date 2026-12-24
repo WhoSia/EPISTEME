@@ -1,6 +1,6 @@
 # P77 W56 — Current missing-source register: 21 evidence lines, audited 2026-11-21
 
-> **Canonical ledger (synced 2026-12-23):** literature missing items are tracked in the single Research OS Google Drive ledger [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This W56 register remains the EPISTEME source/evidence queue (data, manifests, and version witnesses are not literature).
+> **Canonical ledger (synced 2026-12-24):** literature missing items are tracked in the single Research OS Google Doc [Google Doc `00_MISSING_LITERATURE`](https://docs.google.com/document/d/163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY/edit). This W56 register remains the EPISTEME source/evidence queue (data, manifests, and version witnesses are not literature).
 
 **Current total: 21 ledger lines**; separate *original PDFs absent from Drive* from *specific historical run/manifests unlocated* and *public but not archived*. This supersedes the W55 **active** count of 23; W55's historical 23 is preserved as the state at that date. [Canonical Notion register](https://app.notion.com/p/41eef561cf92813caa0de210e2c49385).
 
