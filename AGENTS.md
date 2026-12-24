@@ -1,5 +1,12 @@
 # EPISTEME agent rules
 
+## Operating workflow
+
+Read `workflow/WORKFLOW_FROM_ZERO.md` (roles, session contract, evidence gates)
+and `workflow/RESTART_GIGASCIENCE_AUDIT.md` (18-item register) before
+substantive work. `workflow/PAPER_INCUBATION_PIPELINE.md` holds the prototype
+kill gates. These are procedure documents; GOVERNANCE.md and this file bind.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
