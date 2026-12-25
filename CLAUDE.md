@@ -7,15 +7,15 @@ replace them; the latest user direction wins.
 ## 1. Where this lab stands
 - P77 identity review is ACTIVE; the standalone S-BIAD602 causal case is PAUSED;
   P78 and PAPER are HOLD; independent novelty is NOT CERTIFIED.
-- Latest scientific work is W68 (2026-11-24). The GigaScience artifact audit is
-  the restart target: read `workflow/RESTART_GIGASCIENCE_AUDIT.md` (18 open
-  evidence categories: F7/A6/B5).
+- Latest scientific work is W70 (2026-12-25). The GigaScience artifact audit is
+  the restart target: read `workflow/RESTART_GIGASCIENCE_AUDIT.md` (16 open
+  evidence categories: F7/A6/B3 after W70 closed B10 and B11).
 - Authority: Notion P77 ledger = meaning; Google Drive = original bytes;
   GitHub = human-authored research record.
 
 ## 2. What a session does
 - Read `workflow/WORKFLOW_FROM_ZERO.md`. Take ONE role (Scout, Verifier,
-  Adversary, Editor) and ONE work item from the 18-item register or
+  Adversary, Editor) and ONE work item from the 16-item register or
   `workflow/INCUBATION_LEDGER.md`.
 - Each session produces at least one real artifact (report, receipt, fixed
   failing/HOLD test, or manuscript section). "No new commits" is not a stopping

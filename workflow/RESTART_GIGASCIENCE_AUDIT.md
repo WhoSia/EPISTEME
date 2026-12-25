@@ -3,7 +3,7 @@
 **작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 재가동을 맡는 Claude·GPT
 **위치** `WhoSia/EPISTEME` `main` → `workflow/RESTART_GIGASCIENCE_AUDIT.md`
-**현재 상태(스냅샷)** 최신 과학 작업 **W68 (2026-11-24)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5**. 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
+**현재 상태(스냅샷)** 최신 과학 작업 **W70 (2026-12-25)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
 **근거** `RESEARCH_STATUS.md`(W50~W68), `active/p77_w56_20261121_missing_source_register_21.md`, `active/p77_w53_20261121_director_decision.md`, `active/p77_w60/w64/w65/w66/w66b/w67/w68_*.md`, `README.md`.
 
 > ⚠️ 18줄 표의 **원문 목록은 Notion P77 원장**에 있다. 이 문서의 18줄은 저장소 기록(W56 21줄 등록부 − W60에서 A05·A06 해소 − W66에서 A09 종결 = 18, W65가 "F01–F07, A02–A04, A08, A10, A12" + "B04–B06, (B10/B11)"로 명시)에서 **재구성**한 것이다. 작업 시작 시 Notion 원장 원문과 항목명·상태를 한 번 대조하라(다르면 Notion이 우선).
@@ -76,11 +76,13 @@
 | B04 | Sheridan EXCHANGE Campaign 1 evaluator CSV·정확 버전 | PNNL DOI 10.15485/1960313 | 미확보(데이터) | 감사 보고서 범위 밖. 비AI 기준선용 | 4 |
 | B05 | Sheridan Global Soil Virus Atlas evaluator CSV·정확 버전 | PNNL DOI 10.25584/2229733 | 미확보(데이터) | 동상 | 4 |
 | B06 | Sheridan PNNL DataHub node 33553 evaluator CSV (원 직접 URL HTTP 400) | data.pnnl.gov 노드 33553 | 미확보(데이터) | 동상 | 4 |
-| B10 | Courtot et al. 2022 BioSamples **+** Davis & Meltzer 2007 GEOquery 원문 PDF(1개 레거시 ID 아래 2편) | DOI 10.1093/nar/gkab1046 · 10.1093/bioinformatics/btm254 | **부분(1/2)**: Courtot 2022 확보(`10_PAPERS` 보관); Davis & Meltzer 2007은 Drive 원장 [045] | 원장 [045] 실제 입고 여부 확인(이미 들어갔으면 등록부에서 정리) | 4 |
-| B11 | DataSHaPER 2011 **+** Maelstrom 2017 **+** Rolland 2015 원문 PDF(1개 ID 아래 3편) | DOI 10.1093/ije/dyr106 · 10.1093/ije/dyw075 · PubMed 26589709 | **부분(2/3)**: Fortier 2011·Fortier 2017 확보(`10_PAPERS` 보관); Rolland 2015은 원장 [046] | 원장 [046] 입고 여부 확인 | 4 |
+| B10 | Courtot et al. 2022 BioSamples **+** Davis & Meltzer 2007 GEOquery 원문 PDF(1개 레거시 ID 아래 2편) | DOI 10.1093/nar/gkab1046 · 10.1093/bioinformatics/btm254 | **종결 (W70, 2026-12-25)**: Courtot 2022 + Davis & Meltzer 2007 `10_PAPERS` 실물·SHA·1쪽 확인 | 완료 — `10_PAPERS` 확인 | 4 |
+| B11 | DataSHaPER 2011 **+** Maelstrom 2017 **+** Rolland 2015 원문 PDF(1개 ID 아래 3편) | DOI 10.1093/ije/dyr106 · 10.1093/ije/dyw075 · PubMed 26589709 | **종결 (W70, 2026-12-25)**: Fortier 2011·Fortier 2017 + Rolland 2015 `10_PAPERS` 실물·SHA·1쪽 확인 | 완료 — `10_PAPERS` 확인 | 4 |
 
 **종결·해소된 항목(다시 요청 금지)**: A05·A06 (W60 Zenodo v1/v2/v3 Drive 확보·33/33 동일); A09 (W66 9/9 심사 패킷); B02 Moore 2021·B09 Gonçalves & Musen 2019 (W56 10_PAPERS 입고); W55 원문 7건; CRI ZIP·PNAS 비평 3편·ISSP 관련 원문.
 **집계 규칙**: "18개"는 항목 수이지 논문 수가 아니다(B10=2편, B11=3편). 항목이 해소되면 이 표에서 "종결"로 내리고 **새 번호를 만들지 않는다**.
+
+**2026-12-25 W70 갱신**: B10·B11 종결(B10=2편·B11=3편 모두 `10_PAPERS` 실물·SHA 확인). 활성 공백 **16 = F7/A6/B3**. 근거: `evidence/p77_w70_b10_b11_holdings_check_20261225.json`, `active/p77_w70_20261225_scout_b10_b11_gap_closures.md`.
 
 ---
 
