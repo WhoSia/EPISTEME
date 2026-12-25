@@ -1,0 +1,453 @@
+{
+ "court": "EPISTEME-P77-W69",
+ "date": "2026-12-25",
+ "role": "Verifier (secondary Editor)",
+ "base_head": "8f7fa4768640e020a086a87f5d7c751ac7984337",
+ "scope": "Clean-clone regression rerun, stdlib repair of the W68 zero-support module, and W67/W68/W65/W66/W64 real-source audit re-execution on the pinned Drive originals. Conditional workbook replay only; no author runtime, model call or raw 6x3 statistical table identified.",
+ "environment": {
+  "python": "3.12.16",
+  "third_party_declared_for_repaired_suite": "none (standard library only)",
+  "pre_repair_attempt": "numpy 2.5.4 preinstalled; scipy 1.18.1 installed from PyPI during W69; import still failed on artifact_tool, which is not on PyPI (pip download artifact_tool: No matching distribution found)"
+ },
+ "inputs": {
+  "zenodo_zip": {
+   "drive_file_id": "1aEtrveLusvUspkPJF-1t0UYrx5ZWYOBK",
+   "bytes": 3992768,
+   "sha256": "bebd5b8771bd8e572f5efe7fe9c9f0177dcca98e874021b5fefbdd240f81595c",
+   "downloaded": "2026-12-25",
+   "sha256_match": true
+  },
+  "author_xlsx": {
+   "drive_file_id": "1iT7YVcGanPuxbjjHgiOlYxONe-KMusDw",
+   "bytes": 29533,
+   "sha256": "3c95456d42326dba210c0943489988895ffeba2ac09eb3d0e84124e54fcfb935",
+   "downloaded": "2026-12-25",
+   "sha256_match": true
+  }
+ },
+ "commands": [
+  "cd analysis && python3 -m unittest discover -s . -p \"test_p77_*.py\"",
+  "EPISTEME_W66_ZIP=... EPISTEME_W69_ZIP=... EPISTEME_W69_XLSX=... python3 -m unittest discover -s . -p \"test_p77_*.py\"",
+  "python3 p77_w67_subject_grain_court.py Data.zip",
+  "python3 p77_w68_label_rule_replay.py Data.zip",
+  "python3 p77_w68_zero_support_statistics.py Data.zip workbook.xlsx",
+  "python3 p77_w65_query_parser_sensitivity.py Data.zip > w65.json && python3 p77_w65_rank_reversal_court.py w65.json",
+  "python3 p77_w66_parser_factorial_and_label_court.py Data.zip",
+  "python3 p77_w66_subcohort_grain_audit.py Data.zip",
+  "python3 p77_w64_geo_title_crosscheck.py Data.zip",
+  "python3 p77_w64_output_shape_fingerprint.py Data.zip",
+  "python3 p77_w67_anova_numeric_court.py",
+  "python3 p77_w67_sphericity_court.py",
+  "python3 p77_w69_geo_metric_rival_court.py workbook.xlsx"
+ ],
+ "clean_clone_tests_pre_repair": {
+  "command": "python3 -m unittest discover -s . -p \"test_p77_*.py\" (at 8f7fa47, unmodified)",
+  "without_source_env": {
+   "total": 142,
+   "passed": 138,
+   "errors": 1,
+   "skipped": 3,
+   "failures": 0
+  },
+  "with_source_env": {
+   "total": 142,
+   "passed": 141,
+   "errors": 1,
+   "skipped": 0,
+   "failures": 0
+  },
+  "error": "test_p77_w68_zero_support_statistics -> ModuleNotFoundError: No module named 'artifact_tool'; the module's 3 tests were unreachable"
+ },
+ "clean_clone_tests_post_repair": {
+  "without_source_env": {
+   "total": 155,
+   "passed": 148,
+   "errors": 0,
+   "skipped": 7,
+   "failures": 0
+  },
+  "with_source_env": {
+   "total": 155,
+   "passed": 155,
+   "errors": 0,
+   "skipped": 0,
+   "failures": 0
+  },
+  "note": "skips are the optional W66 (3) and W69 (4) real-source contract tests when data paths are not supplied"
+ },
+ "repair": {
+  "file": "analysis/p77_w68_zero_support_statistics.py",
+  "change": "Replaced artifact_tool XLSX import and numpy/scipy statistics with a standard-library zipfile+ElementTree sheet reader, pure-Python RM-ANOVA and tie-corrected Friedman (chi-square df 2 survival = exp(-x/2)); F survival reused from p77_w67_anova_numeric_court.",
+  "numbers_unchanged": {
+   "all_six_F_abs_diff": 0.0,
+   "all_six_p_abs_diff": 1.3877787807814457e-17,
+   "omit_F_abs_diff": 0.0,
+   "omit_p_abs_diff": 2.7755575615628914e-17,
+   "friedman_abs_diff": 0.0,
+   "matrix_equal": true
+  }
+ },
+ "real_source_rerun": {
+  "w67_subject_grain": {
+   "released_source_record_positions": 2400,
+   "distinct_canonical_source_json_objects": 2309,
+   "repeated_canonical_source_object_positions": 91,
+   "between_cancer_canonical_json_intersections": {
+    "liver_vs_lung": 0,
+    "liver_vs_ovarian": 0,
+    "lung_vs_ovarian": 0
+   }
+  },
+  "w68_label_replay": {
+   "biosample_liver": {
+    "paper_substring_matches": 700,
+    "paper_substring_mismatches": {
+     "blood -> unknown": 62,
+     "liver -> unknown": 38
+    },
+    "paper_whole_word_matches": 762,
+    "historically_motivated_candidate_matches": 800
+   },
+   "biosample_lung": {
+    "paper_substring_matches": 800,
+    "paper_substring_mismatches": {},
+    "paper_whole_word_matches": 792,
+    "historically_motivated_candidate_matches": 800
+   },
+   "biosample_ovarian": {
+    "paper_substring_matches": 794,
+    "paper_substring_mismatches": {
+     "blood -> plasma": 6
+    },
+    "paper_whole_word_matches": 794,
+    "historically_motivated_candidate_matches": 800
+   },
+   "geo_lung": {
+    "paper_substring_matches": 800,
+    "paper_substring_mismatches": {},
+    "paper_whole_word_matches": 800,
+    "historically_motivated_candidate_matches": 800
+   },
+   "geo_ovarian": {
+    "paper_substring_matches": 800,
+    "paper_substring_mismatches": {},
+    "paper_whole_word_matches": 800,
+    "historically_motivated_candidate_matches": 800
+   },
+   "geo_liver": {
+    "status": "expected label member missing",
+    "expected_member": "Data/annotated_800_geo_simple_liver.txt"
+   }
+  },
+  "w68_zero_support": {
+   "released_blood_positive_labels": 0,
+   "released_blood_exact_retrieval_counts": {
+    "BioSample": 0,
+    "LLM": 0,
+    "LLM+CEDAR": 0
+   },
+   "workbook_recall_matrix": [
+    [
+     0.0,
+     0.0,
+     0.435897435897435
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0942760942760942,
+     0.0,
+     0.646319569120287
+    ],
+    [
+     0.8,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.122807017543859,
+     0.91578947368421
+    ],
+    [
+     0.0,
+     0.0,
+     0.642276422764227
+    ]
+   ],
+   "workbook_method_cell_labels": [
+    "GEO",
+    "Llama3+ DD",
+    "Llama3 + CEDAR"
+   ],
+   "all_six": {
+    "means": [
+     0.14904601571268236,
+     0.020467836257309833,
+     0.44004715024435986
+    ],
+    "F": 2.740247265706394,
+    "df": [
+     2,
+     10
+    ],
+    "p": 0.11248014006749693,
+    "friedman": 4.588235294117648,
+    "friedman_p": 0.1008503396152757
+   },
+   "omit_ovarian_blood": {
+    "means": [
+     0.17885521885521885,
+     0.0245614035087718,
+     0.5280565802932318
+    ],
+    "F": 2.9544773098774697,
+    "df": [
+     2,
+     8
+    ],
+    "p": 0.10944148751441365,
+    "friedman": 4.588235294117654,
+    "friedman_p": 0.1008503396152754
+   },
+   "matches_committed_w68_receipt": {
+    "all_six_F_abs_diff": 0.0,
+    "all_six_p_abs_diff": 1.3877787807814457e-17,
+    "omit_F_abs_diff": 0.0,
+    "omit_p_abs_diff": 2.7755575615628914e-17,
+    "friedman_abs_diff": 0.0,
+    "matrix_equal": true
+   }
+  },
+  "w65_rank_reversal": {
+   "pairwise_metric_comparisons": 108,
+   "strict_rank_reversals": 2,
+   "reversal_cells": [
+    {
+     "cancer": "ovarian",
+     "model": "gpt4",
+     "layer": "LLM+CEDAR",
+     "query": "blood",
+     "metric": "recall",
+     "source_exact": 0.24675324675324675,
+     "model_exact": 0.5064935064935064,
+     "source_normalized": 0.9935064935064936,
+     "model_normalized": 0.6688311688311688
+    },
+    {
+     "cancer": "ovarian",
+     "model": "gpt4",
+     "layer": "LLM+CEDAR",
+     "query": "blood",
+     "metric": "f1",
+     "source_exact": 0.3958333333333333,
+     "model_exact": 0.6473029045643153,
+     "source_normalized": 0.9967426710097721,
+     "model_normalized": 0.7744360902255638
+    }
+   ]
+  },
+  "w66_factorial": {
+   "retrieval_cells": 56,
+   "cells_changed_by_alias_only": 1,
+   "cells_changed_by_normalization_only": 34,
+   "rank_metric_comparisons": 108,
+   "strict_rank_reversals_vs_original": {
+    "alias_only": 0,
+    "normalize_only": 2,
+    "alias_and_normalize": 2
+   },
+   "circular_offsets_with_zero_tissue_conflicts": {
+    "liver": 1,
+    "lung": 1,
+    "ovarian": 1
+   },
+   "blood_reversal_shift_control": {
+    "recall": {
+     "rank_reversal_at_recorded_position": true,
+     "rank_reversals_under_all_800_circular_offsets": 794
+    },
+    "f1": {
+     "rank_reversal_at_recorded_position": true,
+     "rank_reversals_under_all_800_circular_offsets": 721
+    }
+   }
+  },
+  "w66_subcohort_grain": {
+   "liver": {
+    "shared_source_candidate_rows_for_both_queries": 800,
+    "organ_query": "liver",
+    "organ_relevant_rows": 593,
+    "blood_query": "blood",
+    "blood_relevant_rows": 20,
+    "overlap_of_heuristic_relevant_positive_indices": 0,
+    "remaining_rows_in_neither_relevant_subset": 187
+   },
+   "lung": {
+    "shared_source_candidate_rows_for_both_queries": 800,
+    "organ_query": "lung",
+    "organ_relevant_rows": 616,
+    "blood_query": "blood",
+    "blood_relevant_rows": 64,
+    "overlap_of_heuristic_relevant_positive_indices": 0,
+    "remaining_rows_in_neither_relevant_subset": 120
+   },
+   "ovarian": {
+    "shared_source_candidate_rows_for_both_queries": 800,
+    "organ_query": "ovary",
+    "organ_relevant_rows": 457,
+    "blood_query": "blood",
+    "blood_relevant_rows": 154,
+    "overlap_of_heuristic_relevant_positive_indices": 0,
+    "remaining_rows_in_neither_relevant_subset": 189
+   }
+  },
+  "w64_geo_title": {
+   "liver": {
+    "rows": 800,
+    "titles_containing_liver_cancer": 800,
+    "titles_containing_lung_cancer": 0,
+    "titles_containing_ovarian_cancer": 0
+   },
+   "lung": {
+    "rows": 800,
+    "titles_containing_liver_cancer": 0,
+    "titles_containing_lung_cancer": 800,
+    "titles_containing_ovarian_cancer": 0
+   },
+   "ovarian": {
+    "rows": 800,
+    "titles_containing_liver_cancer": 0,
+    "titles_containing_lung_cancer": 0,
+    "titles_containing_ovarian_cancer": 800
+   }
+  },
+  "w64_output_shape": {
+   "medllama_all_at_most_one_key": true,
+   "gpt4_ovarian_two_or_more_keys": 800
+  },
+  "w67_anova_numeric": {
+   "BioSample": {
+    "reported_F": 27.68,
+    "reported_p": 0.0001,
+    "recomputed_standard_F_survival_p": 8.383778242804627e-05,
+    "reported_p_consistent_after_both_roundings": true
+   },
+   "GEO": {
+    "reported_F": 1.08,
+    "reported_p": 0.439,
+    "recomputed_standard_F_survival_p": 0.3761249346716259,
+    "reported_p_consistent_after_both_roundings": false
+   }
+  },
+  "w67_sphericity": {
+   "third_var_lower_bound": 0.0285019380136116,
+   "third_var_upper_bound": 0.1574980619863884
+  },
+  "w69_rival_metric_court": {
+   "GEO_blocks": {
+    "geo-gpt4:precision": {
+     "F": 0.48432246926639905,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.629847062587886,
+     "friedman": 1.0588235294117647,
+     "matches_published_GEO": false
+    },
+    "geo-gpt4:recall": {
+     "F": 2.740247265706394,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.11248014006749693,
+     "friedman": 4.588235294117648,
+     "matches_published_GEO": false
+    },
+    "geo-gpt4:f1": {
+     "F": 2.019156196725142,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.18341104591823276,
+     "friedman": 4.588235294117648,
+     "matches_published_GEO": false
+    },
+    "Geo-llama3:precision": {
+     "F": 0.3507494668887128,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.712486987861131,
+     "friedman": 0.9333333333333258,
+     "matches_published_GEO": false
+    },
+    "Geo-llama3:recall": {
+     "F": 3.1847679144434164,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.08507817706506106,
+     "friedman": 4.133333333333326,
+     "matches_published_GEO": false
+    },
+    "Geo-llama3:f1": {
+     "F": 3.202722154098511,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.08415114230647074,
+     "friedman": 4.133333333333326,
+     "matches_published_GEO": false
+    },
+    "Geo-medllama:precision": {
+     "F": 3.4615384615384617,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.07204491900081343,
+     "friedman": 4.999999999999989,
+     "matches_published_GEO": false
+    },
+    "Geo-medllama:recall": {
+     "F": 1.7138935131249353,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.22907504358205985,
+     "friedman": 5.636363636363625,
+     "matches_published_GEO": false
+    },
+    "Geo-medllama:f1": {
+     "F": 2.244564032868783,
+     "df": [
+      2,
+      10
+     ],
+     "p": 0.15659891355561226,
+     "friedman": 5.636363636363625,
+     "matches_published_GEO": false
+    }
+   },
+   "geo_blocks_matching_published_GEO": [],
+   "biosample_positive_control": {
+    "block": "BioSample - GPT-4:recall",
+    "F": 27.682386100450653,
+    "p": 8.380718243424183e-05,
+    "matches_published_BioSample": true
+   }
+  }
+ },
+ "qualification": "Display-rounding matches on the same six-row block construction only. The BioSample - GPT-4 recall block recovers the published BioSample F(2,10)=27.68/p=.0001; no GEO sheet/metric block matches published GEO F=1.08/p=.439. Workbook row labels and sheet titles disagree; no author run, model identity or raw 6x3 table is established. 18 open categories F7/A6/B5 are unchanged."
+}
