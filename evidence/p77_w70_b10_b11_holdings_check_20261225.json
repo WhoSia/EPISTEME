@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-25",
+  "role": "Scout",
+  "work_item": "W70: close evidence-gap items B10 and B11 from canonical 10_PAPERS holdings",
+  "canonical_folder": "10_PAPERS — Canonical Literature Commons (Google Drive)",
+  "method": "Drive name search restricted to the canonical folder and trashed=false; direct download of each PDF; local SHA-256 and byte count; first-page text extraction (pypdf) for title/DOI; Google Doc 00_MISSING_LITERATURE re-read and searched for matching entries. No full reading or study note claimed for the two newly confirmed items.",
+  "checks": [
+    {
+      "item": "B10",
+      "work": "Davis & Meltzer (2007) — GEOquery: a bridge between the Gene Expression Omnibus (GEO) and BioConductor",
+      "journal": "Bioinformatics 23(14):1846–1847",
+      "doi": "10.1093/bioinformatics/btm254",
+      "bytes": 110403,
+      "sha256": "1a87b94170eaa7b46a3b0346f50d0bc1d9b0246b3d3f37646efc8d3c0855744b",
+      "drive_created_time": "2026-12-23T11:21:09.924Z",
+      "pdf_pages": 2,
+      "first_page_excerpt": "Vol. 23 no. 14 2007, pages 1846–1847 BIOINFORMATICS APPLICATIONS NOTE doi:10.1093/bioinformatics/btm254 Gene expression GEOquery: a bridge between the Gene Expression Omnibus (GEO) and BioConductor Sean Davis and Paul S. Meltzer",
+      "status": "SOURCE-VERIFIED (first page); full reading not performed"
+    },
+    {
+      "item": "B11",
+      "work": "Rolland et al. (2015) — Toward Rigorous Data Harmonization in Cancer Epidemiology Research: One Approach",
+      "journal": "American Journal of Epidemiology (Practice of Epidemiology)",
+      "bytes": 108858,
+      "sha256": "d501b1425be02b7e2708b858ae8ccad1c424362a4389b829d6af8097c62819bd",
+      "drive_created_time": "2026-12-23T10:47:11.922Z",
+      "pdf_pages": 6,
+      "first_page_excerpt": "Practice of Epidemiology Toward Rigorous Data Harmonization in Cancer Epidemiology Research: One Approach Betsy Rolland, Suzanna Reid, Deanna Stelling, Greg Warnick, Mark Thornquist, Ziding Feng, and John D. Potter",
+      "status": "SOURCE-VERIFIED (first page); full reading not performed"
+    }
+  ],
+  "companion_holdings_confirmed_in_same_folder": [
+    {"item": "B10", "work": "Courtot et al. (2022) — BioSamples Database: FAIRer Samples Metadata", "bytes": 932292},
+    {"item": "B11", "work": "Fortier et al. (2011) — Is Rigorous Retrospective Harmonization Possible? DataSHaPER across 53 Large Studies", "bytes": 423127},
+    {"item": "B11", "work": "Fortier et al. (2017) — Maelstrom Research Guidelines for Rigorous Retrospective Data Harmonization", "bytes": 456798}
+  ],
+  "missing_literature_doc_check": {
+    "document": "00_MISSING_LITERATURE (single active acquisition ledger)",
+    "entries": 38,
+    "entry_numbers": "[001]..[038]",
+    "matching_entries_for_davis_meltzer_rolland_courtot_fortier": []
+  },
+  "gap_register_change": {
+    "before": {"total": 18, "F": 7, "A": 6, "B": 5},
+    "closed": ["B10", "B11"],
+    "after": {"total": 16, "F": 7, "A": 6, "B": 3},
+    "remaining_ids": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "A02", "A03", "A04", "A08", "A10", "A12", "B04", "B05", "B06"]
+  },
+  "limitations": "Holdings closure only: both PDFs are present in the canonical folder and their first-page title/DOI match the register entries. No claim about content reading, methodological adequacy, or the unpublished author run (A08). Drive creation timestamps place the files in 10_PAPERS on 2026-12-23, earlier than this check; the register text was not updated until now."
+}
