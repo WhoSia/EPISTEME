@@ -1,0 +1,490 @@
+{
+ "court": "EPISTEME-P77-W71",
+ "date": "2026-12-27",
+ "role": "Verifier (secondary Editor)",
+ "base_head": "43e70b25c6e2220ce480dfe085ecdcab999064c7",
+ "scope": "Workbook-to-source reconciliation of the three GEO detail sheets and the BioSample - GPT-4 positive control, Appendix C numeric fingerprint of the workbook 6x3 recall matrices, and a what-if correction sensitivity. Conditional, positional-pairing replay only; no author run, model call or raw 6x3 statistical table identified.",
+ "inputs": {
+  "zenodo_zip": {
+   "drive_file_id": "1aEtrveLusvUspkPJF-1t0UYrx5ZWYOBK",
+   "bytes": 3992768,
+   "sha256": "bebd5b8771bd8e572f5efe7fe9c9f0177dcca98e874021b5fefbdd240f81595c",
+   "downloaded": "2026-12-27"
+  },
+  "author_xlsx": {
+   "drive_file_id": "1iT7YVcGanPuxbjjHgiOlYxONe-KMusDw",
+   "bytes": 29533,
+   "sha256": "3c95456d42326dba210c0943489988895ffeba2ac09eb3d0e84124e54fcfb935",
+   "downloaded": "2026-12-27"
+  },
+  "printed_r2_pdf": {
+   "drive_file_id": "1vQg-1h7cL65CpAt2UPi3VZRto7FAFFAE",
+   "bytes": 5437099,
+   "sha256": "d8e6f1235e3d187824b1d0ce4d761e55e7908c54b73e95c909a4ea392cfa75e0",
+   "printed_pages": "manuscript pp. 11-12 (PDF pages 15-16; duplicate pp. 30-31)"
+  }
+ },
+ "commands": [
+  "cd analysis && python3 p77_w71_workbook_source_reconciliation.py ../../inputs/Data.zip ../../inputs/workbook.xlsx",
+  "cd analysis && python3 -m unittest discover -s . -p \"test_p77_*.py\"",
+  "cd analysis && EPISTEME_W66_ZIP=... EPISTEME_W69_ZIP=... EPISTEME_W69_XLSX=... EPISTEME_W71_ZIP=... EPISTEME_W71_XLSX=... python3 -m unittest discover -s . -p \"test_p77_*.py\""
+ ],
+ "geo_reconciliation": {
+  "sheets": {
+   "geo-gpt4": {
+    "sheet": "geo-gpt4",
+    "cells_compared": 36,
+    "cells_exact": 33,
+    "cells_inexact": 3,
+    "arm_tasks_compared": 12,
+    "arm_tasks_exact": 11,
+    "mismatches": [
+     {
+      "cancer": "lung",
+      "arm": 0,
+      "query": "organ",
+      "workbook": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "recomputed": {
+       "precision": 1.0,
+       "recall": 0.11578947368421053,
+       "f1": 0.20754716981132076
+      },
+      "counts": {
+       "tp": 33,
+       "fp": 0,
+       "fn": 252
+      },
+      "max_abs_delta": 1.0
+     }
+    ]
+   },
+   "Geo-llama3": {
+    "sheet": "Geo-llama3",
+    "cells_compared": 36,
+    "cells_exact": 36,
+    "cells_inexact": 0,
+    "arm_tasks_compared": 12,
+    "arm_tasks_exact": 12,
+    "mismatches": []
+   },
+   "Geo-medllama": {
+    "sheet": "Geo-medllama",
+    "cells_compared": 36,
+    "cells_exact": 36,
+    "cells_inexact": 0,
+    "arm_tasks_compared": 12,
+    "arm_tasks_exact": 12,
+    "mismatches": []
+   }
+  },
+  "cells_compared": 108,
+  "cells_exact": 105,
+  "arm_tasks_compared": 36,
+  "arm_tasks_exact": 35,
+  "mismatches": [
+   {
+    "cancer": "lung",
+    "arm": 0,
+    "query": "organ",
+    "workbook": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "recomputed": {
+     "precision": 1.0,
+     "recall": 0.11578947368421053,
+     "f1": 0.20754716981132076
+    },
+    "counts": {
+     "tp": 33,
+     "fp": 0,
+     "fn": 252
+    },
+    "max_abs_delta": 1.0
+   }
+  ]
+ },
+ "biosample_gpt4_reconciliation": {
+  "sheet": "BioSample - GPT-4",
+  "cells_compared": 54,
+  "cells_exact": 45,
+  "cells_inexact": 9,
+  "arm_tasks_compared": 18,
+  "arm_tasks_exact": 15,
+  "mismatches": [
+   {
+    "cancer": "ovarian",
+    "arm": 0,
+    "query": "organ",
+    "workbook": {
+     "precision": 1.0,
+     "recall": 0.042,
+     "f1": 0.0798319327731092
+    },
+    "recomputed": {
+     "precision": 1.0,
+     "recall": 0.04157549234135667,
+     "f1": 0.07983193277310924
+    },
+    "counts": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 438
+    },
+    "max_abs_delta": 0.0004245076586433319
+   },
+   {
+    "cancer": "ovarian",
+    "arm": 1,
+    "query": "organ",
+    "workbook": {
+     "precision": 0.91,
+     "recall": 0.045,
+     "f1": 0.0875
+    },
+    "recomputed": {
+     "precision": 0.9130434782608695,
+     "recall": 0.045951859956236324,
+     "f1": 0.08750000000000001
+    },
+    "counts": {
+     "tp": 21,
+     "fp": 2,
+     "fn": 436
+    },
+    "max_abs_delta": 0.003043478260869481
+   },
+   {
+    "cancer": "ovarian",
+    "arm": 2,
+    "query": "organ",
+    "workbook": {
+     "precision": 0.803,
+     "recall": 0.724,
+     "f1": 0.761795166858458
+    },
+    "recomputed": {
+     "precision": 0.8033980582524272,
+     "recall": 0.7242888402625821,
+     "f1": 0.761795166858458
+    },
+    "counts": {
+     "tp": 331,
+     "fp": 81,
+     "fn": 126
+    },
+    "max_abs_delta": 0.0003980582524271137
+   }
+  ]
+ },
+ "appendix_c_fingerprint": {
+  "BioSample - GPT-4": {
+   "means": [
+    0.20399387880247885,
+    0.210968210927633,
+    0.8174642848017634
+   ],
+   "F": 27.682386100450653,
+   "df": [
+    2,
+    10
+   ],
+   "p": 8.380718243424183e-05,
+   "friedman": 9.478260869565212,
+   "friedman_p": 0.008746248313037124,
+   "var_d1": 0.013051456790252191,
+   "var_d2": 0.08031532308830104,
+   "variance_ratio": 6.153743936714142,
+   "variance_ratio_p_two_sided": 0.06781826219765505,
+   "printed_checks": {
+    "F": {
+     "printed": 27.68,
+     "half_unit": 0.005,
+     "abs_delta": 0.002386100450653572,
+     "consistent": true
+    },
+    "p": {
+     "printed": 0.0001,
+     "half_unit": 5e-05,
+     "abs_delta": 1.6192817565758173e-05,
+     "consistent": true
+    },
+    "friedman": {
+     "printed": 9.48,
+     "half_unit": 0.005,
+     "abs_delta": 0.0017391304347889047,
+     "consistent": true
+    },
+    "friedman_p": {
+     "printed": 0.0087,
+     "half_unit": 5e-05,
+     "abs_delta": 4.624831303712447e-05,
+     "consistent": true
+    },
+    "var_d1": {
+     "printed": 0.013,
+     "half_unit": 0.0005,
+     "abs_delta": 5.145679025219188e-05,
+     "consistent": true
+    },
+    "var_d2": {
+     "printed": 0.08,
+     "half_unit": 0.0005,
+     "abs_delta": 0.0003153230883010394,
+     "consistent": true
+    },
+    "variance_ratio": {
+     "printed": 6.15,
+     "half_unit": 0.005,
+     "abs_delta": 0.00374393671414186,
+     "consistent": true
+    },
+    "variance_ratio_p_two_sided": {
+     "printed": 0.07,
+     "half_unit": 0.005,
+     "abs_delta": 0.0021817378023449574,
+     "consistent": true
+    }
+   },
+   "macro_recall_percent": [
+    20.399387880247886,
+    21.0968210927633,
+    81.74642848017633
+   ],
+   "macro_recall_printed_checks": [
+    {
+     "printed": 20.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.3993878802478861,
+     "consistent": true
+    },
+    {
+     "printed": 21.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.09682109276329953,
+     "consistent": true
+    },
+    {
+     "printed": 82.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.2535715198236659,
+     "consistent": true
+    }
+   ]
+  },
+  "geo-gpt4": {
+   "means": [
+    0.14904601571268236,
+    0.020467836257309833,
+    0.44004715024435986
+   ],
+   "F": 2.740247265706394,
+   "df": [
+    2,
+    10
+   ],
+   "p": 0.11248014006749693,
+   "friedman": 4.588235294117648,
+   "friedman_p": 0.1008503396152757,
+   "var_d1": 0.11295509122352496,
+   "var_d2": 0.3755715948594566,
+   "variance_ratio": 3.324963848829481,
+   "variance_ratio_p_two_sided": 0.2133263433409541,
+   "printed_checks": {
+    "F": {
+     "printed": 1.08,
+     "half_unit": 0.005,
+     "abs_delta": 1.6602472657063938,
+     "consistent": false
+    },
+    "p": {
+     "printed": 0.439,
+     "half_unit": 0.0005,
+     "abs_delta": 0.3265198599325031,
+     "consistent": false
+    },
+    "friedman": {
+     "printed": 4.59,
+     "half_unit": 0.005,
+     "abs_delta": 0.0017647058823522244,
+     "consistent": true
+    },
+    "friedman_p": {
+     "printed": 0.1,
+     "half_unit": 0.005,
+     "abs_delta": 0.000850339615275697,
+     "consistent": true
+    },
+    "var_d1": {
+     "printed": 0.113,
+     "half_unit": 0.0005,
+     "abs_delta": 4.490877647504721e-05,
+     "consistent": true
+    },
+    "var_d2": {
+     "printed": 0.376,
+     "half_unit": 0.0005,
+     "abs_delta": 0.0004284051405433753,
+     "consistent": true
+    },
+    "variance_ratio": {
+     "printed": 3.32,
+     "half_unit": 0.005,
+     "abs_delta": 0.004963848829480977,
+     "consistent": true
+    },
+    "variance_ratio_p_two_sided": {
+     "printed": 0.21,
+     "half_unit": 0.005,
+     "abs_delta": 0.0033263433409541077,
+     "consistent": true
+    }
+   },
+   "macro_recall_percent": [
+    14.904601571268236,
+    2.0467836257309835,
+    44.00471502443599
+   ],
+   "macro_recall_printed_checks": [
+    {
+     "printed": 15.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.09539842873176418,
+     "consistent": true
+    },
+    {
+     "printed": 3.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.9532163742690165,
+     "consistent": false
+    },
+    {
+     "printed": 44.0,
+     "half_unit": 0.5,
+     "abs_delta": 0.004715024435988369,
+     "consistent": true
+    }
+   ]
+  }
+ },
+ "macro_overall_checks": {
+  "combined_recall_percent": [
+   17.651994725758062,
+   62.87557175230616
+  ],
+  "combined_recall_checks": [
+   {
+    "printed": 18.0,
+    "half_unit": 0.5,
+    "abs_delta": 0.34800527424193817,
+    "consistent": true
+   },
+   {
+    "printed": 63.0,
+    "half_unit": 0.5,
+    "abs_delta": 0.12442824769384231,
+    "consistent": true
+   }
+  ],
+  "combined_precision_percent": [
+   58.333333333333336,
+   65.93860947255892
+  ],
+  "combined_precision_checks": [
+   {
+    "printed": 58.0,
+    "half_unit": 0.5,
+    "abs_delta": 0.3333333333333357,
+    "consistent": true
+   },
+   {
+    "printed": 66.0,
+    "half_unit": 0.5,
+    "abs_delta": 0.06139052744107687,
+    "consistent": true
+   }
+  ]
+ },
+ "correction_sensitivity": {
+  "replacement": {
+   "precision": 1.0,
+   "recall": 0.11578947368421053,
+   "f1": 0.20754716981132076
+  },
+  "blocks": {
+   "precision": {
+    "before": {
+     "F": 0.48432246926639905,
+     "p": 0.629847062587886,
+     "friedman": 1.0588235294117647
+    },
+    "after": {
+     "F": 1.1038012182299513,
+     "p": 0.36884857833195517,
+     "friedman": 1.6249999999999927
+    },
+    "matches_published_after": false
+   },
+   "recall": {
+    "before": {
+     "F": 2.740247265706394,
+     "p": 0.11248014006749693,
+     "friedman": 4.588235294117648
+    },
+    "after": {
+     "F": 2.8555065242020063,
+     "p": 0.104466983226196,
+     "friedman": 4.588235294117648
+    },
+    "matches_published_after": false
+   },
+   "f1": {
+    "before": {
+     "F": 2.019156196725142,
+     "p": 0.18341104591823276,
+     "friedman": 4.588235294117648
+    },
+    "after": {
+     "F": 2.1562440135762473,
+     "p": 0.1665038646123264,
+     "friedman": 4.588235294117648
+    },
+    "matches_published_after": false
+   }
+  }
+ },
+ "gap_register": {
+  "total": 16,
+  "F": 7,
+  "A": 6,
+  "B": 3,
+  "changed": false
+ },
+ "tests": {
+  "new_w71_unit_tests": 13,
+  "new_w71_source_contract_tests": 5,
+  "suite_total": 173,
+  "without_source_paths": {
+   "ran": 173,
+   "passed": 161,
+   "skipped": 12,
+   "failed": 0
+  },
+  "with_source_paths": {
+   "ran": 173,
+   "passed": 173,
+   "skipped": 0,
+   "failed": 0
+  }
+ },
+ "gates": {
+  "code_rigor_v0.2.0": "0 error(s), 0 warning(s) in 3 files (p77_w71 module, unit test, contract test)",
+  "slop_gate_paper_strict_new_report": "0 errors, 0 warnings"
+ },
+ "warning": "Conditional workbook replay with positional pairing only; no author run, model identity or raw 6x3 statistical table is identified. The substitution is a what-if on the workbook numbers, not a correction of the authors' file."
+}
