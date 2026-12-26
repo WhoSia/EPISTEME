@@ -24,7 +24,7 @@ The three held originals were downloaded again from Drive on 2026-12-27 and hash
 
 Executed: the new module `analysis/p77_w71_workbook_source_reconciliation.py` on the pinned archive and workbook (receipt `analysis/p77_w71_workbook_source_reconciliation_receipt.json`), the full local unittest suite with and without the pinned source paths, the code-rigor v0.2.0 strict gate on the three new Python files, and the paper-mode slop gate on this report. The rerun recomputes 108 GEO cells, 54 `BioSample - GPT-4` cells, the two 6×3 recall fingerprints, the macro-recall and overall percentages, and the what-if substitution.
 
-Not executed: no author model, notebook or label generator was run; no author email was sent (0 messages); no GitHub Actions run was triggered because these commits stay outside the path filters; the Notion ledger and inbox were not modified this session, so the inbox is reported unchecked. The GEO liver label member remains absent from the archive (W68), and the two 2-decimal BioSample sheets (`BioSample  - Llama3`, `BioSample - Medllama`) were not reconciled exactly.
+Not executed: no author model, notebook or label generator was run; no author email was sent (0 messages); the path-filtered push triggered no GitHub Actions run, and after the push a manual workflow_dispatch of the P77 custody snapshot workflow ran on HEAD `81389da` (run 51973150789, success, 25 s), while none of the four workflows runs the analysis test suite; the Notion ledger and inbox were not modified this session, so the inbox is reported unchecked. The GEO liver label member remains absent from the archive (W68), and the two 2-decimal BioSample sheets (`BioSample  - Llama3`, `BioSample - Medllama`) were not reconciled exactly.
 
 ## 3. Results
 
@@ -103,6 +103,7 @@ EPISTEME_W66_ZIP=Data.zip EPISTEME_W69_ZIP=Data.zip EPISTEME_W69_XLSX=workbook.x
 
 - Suite at base head `43e70b2` plus W71: 173 tests (155 existing W58–W69 tests, 13 new W71 unit tests, 5 W71 source-contract tests). Without source paths: 161 pass and 12 skip. With the pinned ZIP and XLSX: 173 pass, 0 fail, 0 skip.
 - code-rigor v0.2.0 strict on the three new Python files: 0 error, 0 warning. slop_gate v1.0.0 `--mode paper --strict` on this report: 0 error, 0 warning.
+- CI: the push path filters leave 0 push-triggered runs on `main`; manual workflow_dispatch run 51973150789 at `81389da` succeeded in 25 s (P77 custody snapshot only, no analysis tests).
 - Input SHA-256 prefixes: `bebd5b8771bd` (ZIP), `3c95456d4232` (XLSX), `d8e6f1235e3d` (R2 PDF).
 
 ## 8. URA question check (Knowledge inbox RT-20261207-014)
