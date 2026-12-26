@@ -3,7 +3,7 @@
 **작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 재가동을 맡는 Claude·GPT
 **위치** `WhoSia/EPISTEME` `main` → `workflow/RESTART_GIGASCIENCE_AUDIT.md`
-**현재 상태(스냅샷)** 최신 과학 작업 **W70 (2026-12-25)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
+**현재 상태(스냅샷)** 최신 과학 작업 **W71 (2026-12-27)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
 **근거** `RESEARCH_STATUS.md`(W50~W68), `active/p77_w56_20261121_missing_source_register_21.md`, `active/p77_w53_20261121_director_decision.md`, `active/p77_w60/w64/w65/w66/w66b/w67/w68_*.md`, `README.md`.
 
 > ⚠️ 18줄 표의 **원문 목록은 Notion P77 원장**에 있다. 이 문서의 18줄은 저장소 기록(W56 21줄 등록부 − W60에서 A05·A06 해소 − W66에서 A09 종결 = 18, W65가 "F01–F07, A02–A04, A08, A10, A12" + "B04–B06, (B10/B11)"로 명시)에서 **재구성**한 것이다. 작업 시작 시 Notion 원장 원문과 항목명·상태를 한 번 대조하라(다르면 Notion이 우선).
@@ -83,6 +83,8 @@
 **집계 규칙**: "18개"는 항목 수이지 논문 수가 아니다(B10=2편, B11=3편). 항목이 해소되면 이 표에서 "종결"로 내리고 **새 번호를 만들지 않는다**.
 
 **2026-12-25 W70 갱신**: B10·B11 종결(B10=2편·B11=3편 모두 `10_PAPERS` 실물·SHA 확인). 활성 공백 **16 = F7/A6/B3**. 근거: `evidence/p77_w70_b10_b11_holdings_check_20261225.json`, `active/p77_w70_20261225_scout_b10_b11_gap_closures.md`.
+
+**2026-12-27 W71 갱신**: 워크북-원자료 대조·Appendix C 지문 법정(검증). 활성 공백 **16 = F7/A6/B3 그대로**(종결 없음, 새 번호 없음). GEO 108개 라벨 보유 셀 중 105개 재계산 일치, 단일 불일치는 `geo-gpt4` B26:D26(0/0/0 vs 재계산 1.0/0.115789/0.207547, 33 TP·0 FP·252 FN). 게재 GEO Var(d1) .113·Var(d2) .376·비율 F 3.32·p .21·Friedman 4.59·p .10은 `geo-gpt4` recall 행렬과 일치하고, 게재 GEO F(2,10)≈1.08·p=.439는 불일치(행렬 F=2.740247, p=.112480). 근거: `analysis/p77_w71_workbook_source_reconciliation_receipt.json`, `active/p77_w71_20261227_workbook_to_source_reconciliation_and_appendix_c_fingerprint_court.md`.
 
 ---
 

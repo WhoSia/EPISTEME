@@ -7,9 +7,10 @@ replace them; the latest user direction wins.
 ## 1. Where this lab stands
 - P77 identity review is ACTIVE; the standalone S-BIAD602 causal case is PAUSED;
   P78 and PAPER are HOLD; independent novelty is NOT CERTIFIED.
-- Latest scientific work is W70 (2026-12-25). The GigaScience artifact audit is
+- Latest scientific work is W71 (2026-12-27). The GigaScience artifact audit is
   the restart target: read `workflow/RESTART_GIGASCIENCE_AUDIT.md` (16 open
-  evidence categories: F7/A6/B3 after W70 closed B10 and B11).
+  evidence categories: F7/A6/B3 after W70 closed B10 and B11; W71 reconciled the
+  GEO workbook cells against the released outputs and fingerprinted Appendix C).
 - Authority: Notion P77 ledger = meaning; Google Drive = original bytes;
   GitHub = human-authored research record.
 
