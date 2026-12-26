@@ -112,8 +112,8 @@
  "biosample_gpt4_reconciliation": {
   "sheet": "BioSample - GPT-4",
   "cells_compared": 54,
-  "cells_exact": 45,
-  "cells_inexact": 9,
+  "cells_exact": 49,
+  "cells_inexact": 5,
   "arm_tasks_compared": 18,
   "arm_tasks_exact": 15,
   "mismatches": [

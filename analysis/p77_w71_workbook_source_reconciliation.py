@@ -191,8 +191,9 @@ def reconcile_sheet(zf: zipfile.ZipFile, xlsx_path: str | Path, sheet: str,
         cancer, arm, _layer, query_key = key
         book = _workbook_cells(grid, cancer, arm, query_key)
         deltas = classify_triplet(book, triplet)
-        if all(delta <= EXACT_TOL for delta in deltas.values()):
-            exact_cells += len(METRICS)
+        cell_exact = sum(delta <= EXACT_TOL for delta in deltas.values())
+        exact_cells += cell_exact
+        if cell_exact == len(METRICS):
             continue
         mismatches.append({
             'cancer': cancer, 'arm': arm, 'query': query_key,

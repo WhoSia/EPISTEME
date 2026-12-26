@@ -36,9 +36,11 @@ class W71OriginalSourceContract(unittest.TestCase):
     def test_biosample_gpt4_positive_control(self):
         bio = self.result['biosample_gpt4_reconciliation']
         self.assertEqual(bio['cells_compared'], 54)
-        self.assertEqual(bio['cells_exact'], 45)
+        self.assertEqual(bio['cells_exact'], 49)
+        self.assertEqual(bio['cells_inexact'], 5)
         self.assertEqual(bio['arm_tasks_exact'], 15)
         self.assertLess(max(m['max_abs_delta'] for m in bio['mismatches']), 0.0031)
+        self.assertEqual({m['cancer'] for m in bio['mismatches']}, {'ovarian'})
 
     def test_biosample_appendix_c_fingerprint_matches(self):
         bio = self.result['appendix_c_fingerprint']['BioSample - GPT-4']
