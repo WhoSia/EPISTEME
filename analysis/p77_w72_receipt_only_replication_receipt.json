@@ -1,0 +1,168 @@
+{
+ "court": "EPISTEME-P77-W72",
+ "date": "2026-12-29",
+ "role": "Verifier",
+ "base_head": "e1174058b030468d93746dc1514f74daeb794909",
+ "scope": "Receipt-only replication of the W71 Appendix C fingerprint from the committed W55 6x3 matrices, source-vs-overview row-order and 720-permutation invariance, an exhaustive 684-block row-subset RM-ANOVA scan and an integer-df F-tail grid scan. No external source file is read.",
+ "inputs": {
+  "w55_receipt": {
+   "path": "analysis/p77_w55_workbook_alignment_receipt.json",
+   "bytes": 10512,
+   "sha256": "3ce1afb661921c0e015337dd11446d29936c2db4a99a75e8c233415492da9609"
+  },
+  "w71_receipt": {
+   "path": "analysis/p77_w71_workbook_source_reconciliation_receipt.json",
+   "bytes": 11332,
+   "sha256": "cd401780a4be872bd5f2ada12081bdb7012ce2599e0798cba3683872c20d844c"
+  },
+  "w68_receipt": {
+   "path": "analysis/p77_w68_rule_and_zero_support_receipt.json",
+   "bytes": 3077,
+   "sha256": "a5e3b07e588e86f7fae1016cbd890fa7664be421f69980a083413d6afbb1bad4"
+  }
+ },
+ "q1_receipt_only_replication": {
+  "repositories": {
+   "BioSample": {
+    "fields_compared": 14,
+    "max_abs_delta": 0.0,
+    "mismatches": []
+   },
+   "GEO": {
+    "fields_compared": 14,
+    "max_abs_delta": 0.0,
+    "mismatches": []
+   }
+  },
+  "combined_macro": {
+   "fields_compared": 4,
+   "max_abs_delta": 0.0,
+   "mismatches": []
+  },
+  "w68_matrix_copy": {
+   "row_permutation_w55_index_for_each_w68_row": [
+    0,
+    3,
+    1,
+    4,
+    2,
+    5
+   ],
+   "rows_matched": 6,
+   "distinct_rows": true
+  }
+ },
+ "q2_row_order_invariance": {
+  "w55_columns_with_different_row_order": 12,
+  "w55_columns_total": 18,
+  "source_vs_overview": [
+   {
+    "repository": "BioSample",
+    "metric": "precision",
+    "max_abs_delta": 0.0
+   },
+   {
+    "repository": "BioSample",
+    "metric": "recall",
+    "max_abs_delta": 0.0
+   },
+   {
+    "repository": "BioSample",
+    "metric": "f1",
+    "max_abs_delta": 0.0
+   },
+   {
+    "repository": "GEO",
+    "metric": "precision",
+    "max_abs_delta": 0.0
+   },
+   {
+    "repository": "GEO",
+    "metric": "recall",
+    "max_abs_delta": 0.0
+   },
+   {
+    "repository": "GEO",
+    "metric": "f1",
+    "max_abs_delta": 0.0
+   }
+  ],
+  "source_vs_overview_max_abs_delta": 0.0,
+  "geo_recall_permutations": {
+   "permutations_checked": 720,
+   "max_abs_delta": 0.0,
+   "invariant": true
+  }
+ },
+ "q3_subset_scan": {
+  "matrices_scanned": 12,
+  "blocks_total": 684,
+  "non_estimable_blocks": 0,
+  "f_band_hits": 0,
+  "p_band_hits": 0,
+  "both_band_hits": 0,
+  "hits": [],
+  "closest_to_f": {
+   "ordering": "overview",
+   "repository": "GEO",
+   "metric": "precision",
+   "rows": [
+    0,
+    5
+   ],
+   "n": 2,
+   "F": 1.0712142965828595,
+   "p": 0.48280856386991183,
+   "abs_F_delta": 0.008785703417140578
+  }
+ },
+ "q4_df_grid_scan": {
+  "statistic": 1.08,
+  "df1_range": [
+   1,
+   10
+  ],
+  "df2_range": [
+   1,
+   60
+  ],
+  "pairs_checked": 600,
+  "p_band_hits": [
+   {
+    "df1": 10,
+    "df2": 13,
+    "p": 0.43922272576819954
+   }
+  ],
+  "p_at_printed_df_2_10": 0.3761249346716249,
+  "F_for_printed_p_at_df_2_10": 0.8949089325396309
+ },
+ "gap_register": {
+  "total": 16,
+  "F": 7,
+  "A": 6,
+  "B": 3,
+  "changed": false
+ },
+ "warning": "Committed-receipt replay only: the W55 receipt is the committed copy of the author workbook matrices; no raw workbook byte is re-read and no author 6x3 statistical table or procedure is identified. The subset and df scans are bounded grids, not proofs over all subsets or all real degrees of freedom.",
+ "commands": [
+  "cd analysis && python3 p77_w72_receipt_only_fingerprint_replication.py",
+  "cd analysis && python3 -m unittest test_p77_w72_receipt_only_fingerprint_replication -v",
+  "cd analysis && python3 -m unittest discover -s . -p 'test_p77_*.py'"
+ ],
+ "tests": {
+  "new_w72_tests": 19,
+  "suite_total": 192,
+  "without_source_paths": {
+   "ran": 192,
+   "passed": 180,
+   "skipped": 12,
+   "failed": 0
+  },
+  "with_source_paths": "not run (the external Zenodo ZIP and author XLSX are not present in this environment; W72 reads committed receipts only)"
+ },
+ "gates": {
+  "code_rigor": "not available in this environment (not run)",
+  "slop_gate": "not available in this environment (not run)"
+ }
+}
