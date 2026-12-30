@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import math
 from collections import Counter
+from statistics import NormalDist
 
 from p77_w67_anova_numeric_court import f_survival_numerator_df2
 from p77_w71_workbook_source_reconciliation import f_survival_general
@@ -184,3 +185,30 @@ def f_p_discrepancy(f_value, df1, df2, reported_p, f_half_unit=0.005, p_half_uni
         'consistent_after_both_roundings': consistent,
         'discrepancy': not consistent,
     }
+
+
+def wilson_interval(successes, n, confidence=0.95):
+    """Wilson score interval for successes/n (LAB-004: 19/20 -> lower .76387).
+
+    Preconditions: integer 0 <= successes <= n with n > 0; 0 < confidence < 1.
+    Postcondition: lower <= point <= upper, with exact 0.0/1.0 at 0/n and n/n.
+    """
+    if isinstance(successes, bool) or isinstance(n, bool):
+        raise ValueError('successes and n must be integers')
+    if not isinstance(successes, int) or not isinstance(n, int) or n <= 0:
+        raise ValueError('successes and n must be integers with n > 0')
+    if not 0 <= successes <= n:
+        raise ValueError('successes must lie in [0, n]')
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
+        raise ValueError('confidence must be a number in (0, 1)')
+    if not math.isfinite(confidence) or not 0 < confidence < 1:
+        raise ValueError('confidence must be a number in (0, 1)')
+    z = NormalDist().inv_cdf(1.0 - (1.0 - confidence) / 2.0)
+    point = successes / n
+    denominator = 1.0 + z * z / n
+    centre = (point + z * z / (2.0 * n)) / denominator
+    half = z * math.sqrt((point * (1.0 - point) + z * z / (4.0 * n)) / n) / denominator
+    lower = 0.0 if successes == 0 else max(0.0, centre - half)
+    upper = 1.0 if successes == n else min(1.0, centre + half)
+    return {'successes': successes, 'n': n, 'confidence': confidence, 'z': z,
+            'point': point, 'lower': lower, 'upper': upper}

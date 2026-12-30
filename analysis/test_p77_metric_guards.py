@@ -6,7 +6,7 @@ from pathlib import Path
 from p77_metric_guards import (
     UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, canonical_record,
     classification_metrics, duplicate_report, f_p_discrepancy, f_tail_crosscheck,
-    ratio_metric, recall_metric,
+    ratio_metric, recall_metric, wilson_interval,
 )
 
 
@@ -120,6 +120,38 @@ class FTailCrosscheckTests(unittest.TestCase):
             f_p_discrepancy(-1.0, 2, 10, 0.5)
         with self.assertRaises(ValueError):
             f_p_discrepancy(1.0, 2, 10, 0.5, -0.1, 0.0005)
+
+
+class WilsonTests(unittest.TestCase):
+    def test_lab004_reference_lower_bounds(self):
+        for k, n, expected in ((19, 20, 0.7638688), (29, 30, 0.8332961),
+                               (57, 60, 0.8629948)):
+            got = wilson_interval(k, n)
+            self.assertAlmostEqual(got['lower'], expected, places=6)
+        got = wilson_interval(57, 60)
+        self.assertAlmostEqual(got['upper'], 0.9828505, places=6)
+
+    def test_boundaries_and_ordering(self):
+        zero = wilson_interval(0, 5)
+        self.assertEqual((zero['lower'], zero['point']), (0.0, 0.0))
+        self.assertGreater(zero['upper'], 0.0)
+        full = wilson_interval(5, 5)
+        self.assertEqual(full['upper'], 1.0)
+        mid = wilson_interval(1, 2)
+        self.assertLess(mid['lower'], mid['point'])
+        self.assertLess(mid['point'], mid['upper'])
+
+    def test_invalid_arguments_rejected(self):
+        with self.assertRaises(ValueError):
+            wilson_interval(0, 0)
+        with self.assertRaises(ValueError):
+            wilson_interval(6, 5)
+        with self.assertRaises(ValueError):
+            wilson_interval(-1, 5)
+        with self.assertRaises(ValueError):
+            wilson_interval(1.5, 5)
+        with self.assertRaises(ValueError):
+            wilson_interval(1, 2, confidence=1.0)
 
 
 if __name__ == '__main__':
