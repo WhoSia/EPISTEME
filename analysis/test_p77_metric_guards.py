@@ -6,7 +6,8 @@ from pathlib import Path
 from p77_metric_guards import (
     UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, canonical_record,
     classification_metrics, duplicate_report, f_p_discrepancy, f_tail_crosscheck,
-    ratio_metric, recall_metric, wilson_interval,
+    prompt_sensitivity_spread, ratio_metric, recall_metric, seed_variance_summary,
+    wilson_interval,
 )
 
 
@@ -152,6 +153,42 @@ class WilsonTests(unittest.TestCase):
             wilson_interval(1.5, 5)
         with self.assertRaises(ValueError):
             wilson_interval(1, 2, confidence=1.0)
+
+
+class SpreadTests(unittest.TestCase):
+    def test_seed_variance_summary_and_delta_flag(self):
+        got = seed_variance_summary([10.0, 12.0, 11.0, 13.0, 14.0], claimed_delta=5.0)
+        self.assertEqual(got['n'], 5)
+        self.assertAlmostEqual(got['mean'], 12.0)
+        self.assertAlmostEqual(got['sd'], math.sqrt(2.5))
+        self.assertEqual((got['min'], got['max'], got['spread']), (10.0, 14.0, 4.0))
+        self.assertAlmostEqual(got['standard_error'], math.sqrt(2.5) / math.sqrt(5))
+        self.assertTrue(got['delta_exceeds_spread'])
+        self.assertFalse(seed_variance_summary([10.0, 12.0, 11.0, 13.0, 14.0],
+                                               claimed_delta=2.0)['delta_exceeds_spread'])
+
+    def test_prompt_sensitivity_spread_summary(self):
+        # Fixture rows with the published Sclar et al. summary shape (max 76,
+        # median 7.5, 20% of tasks >= 15 points); not re-measured model outputs.
+        spreads = [76, 15, 7.5, 7.5, 7.5, 7.5, 5, 5, 1, 1]
+        got = prompt_sensitivity_spread([[0.0, spread] for spread in spreads], threshold=15.0)
+        self.assertEqual(got['n_rows'], 10)
+        self.assertEqual(got['max_spread'], 76.0)
+        self.assertEqual(got['median_spread'], 7.5)
+        self.assertEqual(got['n_at_or_above_threshold'], 2)
+        self.assertAlmostEqual(got['fraction_at_or_above_threshold'], 0.2)
+
+    def test_invalid_spread_inputs_rejected(self):
+        with self.assertRaises(ValueError):
+            seed_variance_summary([1.0])
+        with self.assertRaises(ValueError):
+            seed_variance_summary([1.0, float('nan')])
+        with self.assertRaises(ValueError):
+            prompt_sensitivity_spread([[1.0]])
+        with self.assertRaises(ValueError):
+            prompt_sensitivity_spread([])
+        with self.assertRaises(ValueError):
+            prompt_sensitivity_spread([[1.0, 2.0]], threshold=-1.0)
 
 
 if __name__ == '__main__':

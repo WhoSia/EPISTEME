@@ -212,3 +212,62 @@ def wilson_interval(successes, n, confidence=0.95):
     upper = 1.0 if successes == n else min(1.0, centre + half)
     return {'successes': successes, 'n': n, 'confidence': confidence, 'z': z,
             'point': point, 'lower': lower, 'upper': upper}
+
+
+def seed_variance_summary(scores, claimed_delta=None):
+    """Summarise per-seed scores (Bouthillier et al. 2021: report seed variance, not one point).
+
+    Preconditions: at least two finite scores; claimed_delta optional finite number.
+    Postcondition: n, mean, sample sd (ddof=1), min, max, spread = max - min,
+    standard_error, and delta_exceeds_spread when claimed_delta is given.
+    """
+    values = [float(score) for score in scores]
+    if len(values) < 2:
+        raise ValueError('at least two seed scores are required')
+    if any(not math.isfinite(value) for value in values):
+        raise ValueError('scores must be finite')
+    n = len(values)
+    mean = sum(values) / n
+    variance = sum((value - mean) ** 2 for value in values) / (n - 1)
+    sd = math.sqrt(variance)
+    low, high = min(values), max(values)
+    spread = high - low
+    result = {'n': n, 'mean': mean, 'sd': sd, 'min': low, 'max': high,
+              'spread': spread, 'standard_error': sd / math.sqrt(n)}
+    if claimed_delta is not None:
+        if (isinstance(claimed_delta, bool) or not isinstance(claimed_delta, (int, float))
+                or not math.isfinite(claimed_delta)):
+            raise ValueError('claimed_delta must be a finite number')
+        result['claimed_delta'] = claimed_delta
+        result['delta_exceeds_spread'] = abs(claimed_delta) > spread
+    return result
+
+
+def prompt_sensitivity_spread(rows, threshold=15.0):
+    """Per-row spread across prompt formats (Sclar et al. 2024: max 76, median 7.5, 20% >= 15).
+
+    Preconditions: non-empty rows, each with at least two finite scores; finite
+    threshold. Postcondition: per-row max-min spreads, their max and median,
+    and the count/fraction at or above the threshold (points).
+    """
+    if (isinstance(threshold, bool) or not isinstance(threshold, (int, float))
+            or not math.isfinite(threshold) or threshold < 0):
+        raise ValueError('threshold must be a finite nonnegative number')
+    spreads = []
+    for row in rows:
+        values = [float(value) for value in row]
+        if len(values) < 2:
+            raise ValueError('each row needs at least two prompt scores')
+        if any(not math.isfinite(value) for value in values):
+            raise ValueError('scores must be finite')
+        spreads.append(max(values) - min(values))
+    if not spreads:
+        raise ValueError('at least one row is required')
+    ordered = sorted(spreads)
+    mid = len(ordered) // 2
+    median = ordered[mid] if len(ordered) % 2 else 0.5 * (ordered[mid - 1] + ordered[mid])
+    at_or_above = sum(1 for spread in spreads if spread >= threshold)
+    return {'n_rows': len(spreads), 'spreads': spreads, 'max_spread': max(spreads),
+            'median_spread': median, 'threshold': threshold,
+            'n_at_or_above_threshold': at_or_above,
+            'fraction_at_or_above_threshold': at_or_above / len(spreads)}
