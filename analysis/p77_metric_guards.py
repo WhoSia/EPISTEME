@@ -286,3 +286,33 @@ FOUR_STAGE_SEPARATION = {
 # Eight-stage autonomous research loop harvested with Q64 (8—20261111.md).
 EIGHT_STAGE_RESEARCH_LOOP = ('Discover', 'Plan', 'Acquire', 'Analyze', 'Verify',
                              'Adjudicate', 'Preserve', 'Iterate')
+
+
+def selfcheck():
+    """Return the deterministic reference checks for this guard module (no external bytes)."""
+    return {
+        'module': 'analysis/p77_metric_guards.py',
+        'undefined_zero_recall': recall_metric(0, 0, 'GEO-ovarian-blood'),
+        'classification_zero_support': classification_metrics(0, 0, 0),
+        'w67_biosample_duplicate_fixture': duplicate_report(
+            [{'position': index % 2309} for index in range(2400)]),
+        'w67_f_tail_df1_2_crosscheck': f_tail_crosscheck(1.08, 2, 10),
+        'w67_geo_printed_p': f_p_discrepancy(1.08, 2, 10, 0.439, 0.005, 0.0005),
+        'w67_biosample_printed_p': f_p_discrepancy(27.68, 2, 10, 0.0001, 0.005, 0.00005),
+        'wilson_lab004': {
+            '19_of_20': wilson_interval(19, 20),
+            '29_of_30': wilson_interval(29, 30),
+            '57_of_60': wilson_interval(57, 60),
+        },
+        'seed_variance_fixture': seed_variance_summary(
+            [10.0, 12.0, 11.0, 13.0, 14.0], claimed_delta=5.0),
+        'prompt_sensitivity_fixture': prompt_sensitivity_spread(
+            [[0.0, spread] for spread in (76, 15, 7.5, 7.5, 7.5, 7.5, 5, 5, 1, 1)],
+            threshold=15.0),
+        'four_stage_separation': FOUR_STAGE_SEPARATION,
+        'eight_stage_research_loop': list(EIGHT_STAGE_RESEARCH_LOOP),
+    }
+
+
+if __name__ == '__main__':
+    print(json.dumps(selfcheck(), indent=2, ensure_ascii=False))

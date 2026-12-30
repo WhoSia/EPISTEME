@@ -220,5 +220,16 @@ class StageModelHookTests(unittest.TestCase):
         self.assertIn('do not override this repository', text)
 
 
+class SelfcheckTests(unittest.TestCase):
+    def test_selfcheck_contract(self):
+        from p77_metric_guards import selfcheck
+        got = selfcheck()
+        self.assertIsNone(got['undefined_zero_recall']['value'])
+        self.assertEqual(got['w67_biosample_duplicate_fixture']['duplicates'], 91)
+        self.assertTrue(got['w67_geo_printed_p']['discrepancy'])
+        self.assertTrue(got['w67_biosample_printed_p']['consistent_after_both_roundings'])
+        self.assertEqual(len(got['eight_stage_research_loop']), 8)
+
+
 if __name__ == '__main__':
     unittest.main()
