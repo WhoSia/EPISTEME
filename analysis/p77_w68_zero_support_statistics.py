@@ -10,6 +10,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 from p77_w68_label_rule_replay import SHA, records
 from p77_w67_anova_numeric_court import f_survival_numerator_df2
+import episteme_kernels
 
 XLSX_SHA = '3c95456d42326dba210c0943489988895ffeba2ac09eb3d0e84124e54fcfb935'
 ROW_GROUPS = ((5,6,7),(18,19,20),(26,27,28))
@@ -97,7 +98,7 @@ def recall_matrix(grid):
     return matrix
 
 
-def calculate(matrix):
+def calculate_python(matrix):
     x = [[float(v) for v in row] for row in matrix]
     if len(x) < 2 or any(len(row) != 3 for row in x) or not all(
             math.isfinite(v) and 0 <= v <= 1 for row in x for v in row):
@@ -134,6 +135,35 @@ def calculate(matrix):
     return {'means': col_means, 'F': float(stat), 'df': [k-1, (n-1)*(k-1)],
             'p': float(f_survival_numerator_df2(stat, (n-1)*(k-1))),
             'friedman': float(friedman), 'friedman_p': float(math.exp(-friedman/2.0))}
+
+
+def calculate(matrix):
+    """Return calculate_python(matrix), using the Rust kernel when it is available."""
+    native = episteme_kernels.calculate(matrix)
+    if native is not None:
+        return native
+    return calculate_python(matrix)
+
+
+def calculate_many(matrices):
+    """Return calculate() results for matrices that share one row count.
+
+    An entry is None where calculate_python would raise ValueError (no
+    residual variance or a non-positive tie-correction denominator).
+    """
+    matrices = list(matrices)
+    if not matrices:
+        return []
+    native = episteme_kernels.calculate_many(matrices)
+    if native is not None:
+        return native
+    results = []
+    for matrix in matrices:
+        try:
+            results.append(calculate_python(matrix))
+        except ValueError:
+            results.append(None)
+    return results
 
 
 def audit(zip_path, xlsx_path):

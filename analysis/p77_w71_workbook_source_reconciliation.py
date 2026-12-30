@@ -19,6 +19,7 @@ from typing import Any
 from p77_w68_label_rule_replay import SHA as ZIP_SHA, records
 from p77_w68_zero_support_statistics import ROW_GROUPS, XLSX_SHA, calculate, read_sheet_grid
 from p77_w69_geo_metric_rival_court import within_display_rounding
+import episteme_kernels
 
 METRICS = ('precision', 'recall', 'f1')
 LAYERS = ('BioSample', 'LLM', 'LLM+CEDAR')
@@ -269,7 +270,7 @@ def regularized_incomplete_beta(a: float, b: float, x: float) -> float:
     return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / b
 
 
-def f_survival_general(f_value: float, df1: float, df2: float) -> float:
+def f_survival_general_python(f_value: float, df1: float, df2: float) -> float:
     """Return the standard F(df1, df2) upper-tail probability; raise on bad inputs."""
     if not (math.isfinite(f_value) and f_value >= 0 and df1 > 0 and df2 > 0):
         raise ValueError('Finite nonnegative F and positive degrees of freedom required')
@@ -277,6 +278,23 @@ def f_survival_general(f_value: float, df1: float, df2: float) -> float:
         return 1.0
     x = df2 / (df2 + df1 * f_value)
     return regularized_incomplete_beta(df2 / 2.0, df1 / 2.0, x)
+
+
+def f_survival_general(f_value: float, df1: float, df2: float) -> float:
+    """Return f_survival_general_python(...), using the Rust kernel when available."""
+    native = episteme_kernels.f_survival(f_value, df1, df2)
+    if native is not None:
+        return native
+    return f_survival_general_python(f_value, df1, df2)
+
+
+def f_survival_many(f_values, df1_values, df2_values):
+    """Return one F upper-tail probability per aligned (F, df1, df2) triple."""
+    native = episteme_kernels.f_survival_many(f_values, df1_values, df2_values)
+    if native is not None:
+        return native
+    return [f_survival_general_python(f_value, df1, df2)
+            for f_value, df1, df2 in zip(f_values, df1_values, df2_values)]
 
 
 def fingerprint(matrix: list[list[float]]) -> dict[str, Any]:

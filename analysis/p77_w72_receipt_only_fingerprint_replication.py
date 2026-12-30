@@ -16,8 +16,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from p77_w68_zero_support_statistics import calculate
-from p77_w71_workbook_source_reconciliation import fingerprint, f_survival_general
+from p77_w68_zero_support_statistics import calculate, calculate_many
+from p77_w71_workbook_source_reconciliation import fingerprint, f_survival_general, f_survival_many
 
 HERE = Path(__file__).resolve().parent
 W55_RECEIPT = HERE / 'p77_w55_workbook_alignment_receipt.json'
@@ -186,28 +186,37 @@ def subset_scan(matrices: dict[tuple[str, str, str], list[list[float]]]) -> dict
     f_hits = 0
     p_hits = 0
     closest_f: dict[str, Any] | None = None
+    specs = []
     for (ordering, repository, metric), matrix in sorted(matrices.items()):
         for size in range(2, 7):
             for rows in itertools.combinations(range(6), size):
-                sub = [matrix[i] for i in rows]
-                try:
-                    result = calculate(sub)
-                except ValueError:
-                    non_estimable += 1
-                    continue
-                blocks += 1
-                f_value, p_value = result['F'], result['p']
-                in_f = abs(f_value - PUBLISHED_GEO_F) <= F_HALF
-                in_p = abs(p_value - PUBLISHED_GEO_P) <= P_HALF
-                f_hits += in_f
-                p_hits += in_p
-                record = {'ordering': ordering, 'repository': repository, 'metric': metric,
-                          'rows': list(rows), 'n': size, 'F': f_value, 'p': p_value,
-                          'abs_F_delta': abs(f_value - PUBLISHED_GEO_F)}
-                if in_f and in_p:
-                    hits.append(record)
-                if closest_f is None or record['abs_F_delta'] < closest_f['abs_F_delta']:
-                    closest_f = record
+                specs.append((ordering, repository, metric, rows, size,
+                              [matrix[i] for i in rows]))
+    results: list[dict[str, Any] | None] = [None] * len(specs)
+    by_size: dict[int, list[int]] = {}
+    for index, spec in enumerate(specs):
+        by_size.setdefault(spec[4], []).append(index)
+    for indices in by_size.values():
+        computed = calculate_many([specs[index][5] for index in indices])
+        for index, result in zip(indices, computed):
+            results[index] = result
+    for (ordering, repository, metric, rows, size, _matrix), result in zip(specs, results):
+        if result is None:
+            non_estimable += 1
+            continue
+        blocks += 1
+        f_value, p_value = result['F'], result['p']
+        in_f = abs(f_value - PUBLISHED_GEO_F) <= F_HALF
+        in_p = abs(p_value - PUBLISHED_GEO_P) <= P_HALF
+        f_hits += in_f
+        p_hits += in_p
+        record = {'ordering': ordering, 'repository': repository, 'metric': metric,
+                  'rows': list(rows), 'n': size, 'F': f_value, 'p': p_value,
+                  'abs_F_delta': abs(f_value - PUBLISHED_GEO_F)}
+        if in_f and in_p:
+            hits.append(record)
+        if closest_f is None or record['abs_F_delta'] < closest_f['abs_F_delta']:
+            closest_f = record
     return {
         'matrices_scanned': len(matrices),
         'blocks_total': blocks,
@@ -222,12 +231,14 @@ def subset_scan(matrices: dict[tuple[str, str, str], list[list[float]]]) -> dict
 
 def df_grid_scan(stat: float = PUBLISHED_GEO_F) -> dict[str, Any]:
     """Q4: integer F df1 in 1..10 x df2 in 1..60 evaluated at the printed statistic."""
+    pairs = [(df1, df2) for df1 in DF1_RANGE for df2 in DF2_RANGE]
+    p_values = f_survival_many([stat] * len(pairs),
+                               [float(df1) for df1, _ in pairs],
+                               [float(df2) for _, df2 in pairs])
     hits = []
-    for df1 in DF1_RANGE:
-        for df2 in DF2_RANGE:
-            p_value = f_survival_general(stat, float(df1), float(df2))
-            if abs(p_value - PUBLISHED_GEO_P) <= P_HALF:
-                hits.append({'df1': df1, 'df2': df2, 'p': p_value})
+    for (df1, df2), p_value in zip(pairs, p_values):
+        if abs(p_value - PUBLISHED_GEO_P) <= P_HALF:
+            hits.append({'df1': df1, 'df2': df2, 'p': p_value})
     lo, hi = 0.0, 10.0
     for _ in range(200):
         mid = 0.5 * (lo + hi)
