@@ -18,6 +18,7 @@ kill gates. These are procedure documents; GOVERNANCE.md and this file bind.
 - Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
 - Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
 - Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+- Entrypoints for the measured kernels and receipt console: `crates/episteme-kernels/` (Rust std-only; `cargo test --offline --manifest-path crates/episteme-kernels/Cargo.toml`; `EPISTEME_KERNELS=0` forces the pure-Python path, `EPISTEME_KERNELS_LIB` overrides discovery) and `console/` (TypeScript strict receipt validator/report; `node console/dist/src/cli.js`); benchmark receipts are `analysis/episteme_kernels_profile_1c39a0e_20261231.csv` and `analysis/episteme_kernels_speedup_20261231.csv`.
 
 ## Scope and upkeep (owner, 2026-12-25)
 

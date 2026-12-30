@@ -20,7 +20,7 @@ The historical GitHub tree was intentionally compacted *after* a byte-verified f
 
 ## Map
 
-[`active/`](active) · [`analysis/`](analysis) · [`evidence/`](evidence) · [`src/`](src) · [`workflow/`](workflow)
+[`active/`](active) · [`analysis/`](analysis) · [`evidence/`](evidence) · [`src/`](src) · [`workflow/`](workflow) · [`crates/`](crates) · [`console/`](console)
 
 ## Start here
 
