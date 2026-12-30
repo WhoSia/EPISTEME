@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-31",
+  "role": "Scout",
+  "work_item": "W73: provenance and eligibility court for B04-B06 (Sheridan, Schneider & Klein 2025 evaluator CSV datasets)",
+  "base_commit": "793c0dc8",
+  "method": "Re-read of the held PNNL-38797 report text (Drive 1it5BE3OFpeGLnetFg1CjQ9LoRtbL4mSe, Section 3.0 Dataset Selection) for any version, date or file name of the three CSV datasets; public landing pages opened in a cloud browser without login (doi.org redirect, ESS-DIVE, PNNL DataHub). Direct HTTP fetch from the run sandbox was refused by its network policy for doi.org, api.datacite.org and data.pnnl.gov, so no bytes were downloaded. No email, no author contact, no login, no mirror.",
+  "report_statement": {
+    "section": "3.0 Methodology / Dataset Selection",
+    "datasets_cited": ["https://doi.org/10.15485/1960313", "https://doi.org/10.25584/2229733", "https://data.pnnl.gov/group/nodes/dataset/33553"],
+    "version_or_date_given": false,
+    "csv_file_names_given": false,
+    "evaluation_date_given": false
+  },
+  "checks": [
+    {
+      "item": "B04",
+      "doi": "10.15485/1960313",
+      "landing": "https://data.ess-dive.lbl.gov/view/doi:10.15485/1960313",
+      "title": "EXCHANGE Campaign 1: A Community-Driven Baseline Characterization of Soils, Sediments, and Water Across Coastal Gradients",
+      "repository": "ESS-DIVE",
+      "current_version_identifier": "ess-dive-120a44f1c8a626c-20250311T003739070",
+      "package_identifier": "ess-dive-2713c733e7958ba-20250311T003739057",
+      "package_version_label": "v3 (landing abstract: v1 published May 2023; change history in ec1_README.pdf)",
+      "publication_date_on_page": "2023-02-12",
+      "license": "CC BY 4.0",
+      "files_listed": ["EXCHANGE_Campaign_1_A_Community_Driven_Baseline.xml (56 KiB, EML 2.2.0)", "ec1_README.pdf (760 KiB)", "ec1_methods.pdf (229 KiB)", "ec1_metadata_v3.zip (44 KiB)", "ec1_processingscripts_v3.zip (63 KiB)", "ec1_sediment_v3.zip (1 KiB)", "ec1_soil_v3.zip (25 KiB)", "ec1_water_v3.zip (4 MiB)"],
+      "csv_visible_without_unpacking": false,
+      "bytes": null,
+      "sha256": null,
+      "status": "LANDING-VERIFIED; exact evaluated version UNRESOLVED (report gives no version; DOI resolves to current v3 dated 2025-03-11, which may differ from the version the evaluators received)"
+    },
+    {
+      "item": "B05",
+      "doi": "10.25584/2229733",
+      "landing": "https://data.pnnl.gov/group/nodes/dataset/33708",
+      "title": "Global Soil Virus (GSV) Atlas",
+      "repository": "PNNL DataHub",
+      "datacite_publication_year": 2023,
+      "datacite_state": "findable",
+      "current_version_identifier": null,
+      "license": "CC0 1.0 (stated on landing page)",
+      "download": "single Globus tar from the landing page Download button (size not shown)",
+      "data_dictionary": "README_Global Soil Virus (GSV) Atlas.txt (path dated 2023-12)",
+      "bytes": null,
+      "sha256": null,
+      "status": "LANDING-VERIFIED; no version identifier on page; exact evaluated version UNRESOLVED"
+    },
+    {
+      "item": "B06",
+      "landing": "https://data.pnnl.gov/group/nodes/dataset/33553",
+      "title": "Iron oxide synthesis dataset",
+      "repository": "PNNL DataHub",
+      "doi_on_page": null,
+      "license_on_page": null,
+      "current_version_identifier": null,
+      "download": "single Globus tar from the landing page Download button (size not shown)",
+      "original_http_400": "not reproduced on 2026-12-31: the cited node path loaded in the browser",
+      "bytes": null,
+      "sha256": null,
+      "status": "LANDING-VERIFIED (path now resolves); no DOI, license or version shown; exact evaluated version UNRESOLVED"
+    }
+  ],
+  "gap_change": "none",
+  "gap_register": "16 = F7/A6/B3 (unchanged); B04, B05, B06 stay open",
+  "blocking_condition": "Closure needs the exact file and version the three evaluators received. PNNL-38797 names only the dataset landing paths; the current landing pages show v3 (B04) or no version (B05, B06). Byte-level identity cannot be fixed from public pages alone; only the report authors can say which version was supplied, and author contact is the owner's decision (not taken).",
+  "not_executed": ["download of any data bytes", "SHA-256 of any data file", "unpacking any archive", "email or author contact", "login", "Notion write", "change to any other gap item, A08 included"]
+}
