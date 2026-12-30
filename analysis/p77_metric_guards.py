@@ -18,6 +18,9 @@ import json
 import math
 from collections import Counter
 
+from p77_w67_anova_numeric_court import f_survival_numerator_df2
+from p77_w71_workbook_source_reconciliation import f_survival_general
+
 UNDEFINED_ZERO_DENOMINATOR = 'undefined_zero_denominator'
 
 
@@ -133,3 +136,51 @@ def duplicate_report(records):
             'duplicate_rate': duplicates / total,
             'repeated_groups': len(repeated),
             'largest_repeat': max(repeated) if repeated else 0}
+
+
+def f_tail_crosscheck(f_value, df1, df2):
+    """Compare the two repo F-tail implementations when numerator df is 2.
+
+    W71 f_survival_general (regularized incomplete beta) is the general path;
+    W67 f_survival_numerator_df2 (exact closed form for numerator df 2) is the
+    independent reference. For other df1 values only the general p is returned.
+    """
+    general = f_survival_general(f_value, df1, df2)
+    out = {'F': f_value, 'df1': df1, 'df2': df2, 'p_general': general}
+    if df1 == 2:
+        closed = f_survival_numerator_df2(f_value, df2)
+        delta = abs(general - closed)
+        out.update({'p_closed_form_df1_2': closed, 'abs_delta': delta,
+                    'agree': delta <= 1e-12})
+    return out
+
+
+def f_p_discrepancy(f_value, df1, df2, reported_p, f_half_unit=0.005, p_half_unit=0.0005):
+    """Check a printed F-tail p against the standard distribution and both rounding intervals.
+
+    Precondition: reported_p in [0, 1]; half-units finite and nonnegative.
+    Postcondition: consistent_after_both_roundings is True only when the recomputed
+    p range for the displayed F rounding overlaps the printed p rounding interval.
+    """
+    if isinstance(reported_p, bool) or not isinstance(reported_p, (int, float)):
+        raise ValueError('reported_p must be a number in [0, 1]')
+    if not math.isfinite(reported_p) or not 0 <= reported_p <= 1:
+        raise ValueError('reported_p must be a number in [0, 1]')
+    for label, value in (('f_half_unit', f_half_unit), ('p_half_unit', p_half_unit)):
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or value < 0):
+            raise ValueError(label + ' must be a finite nonnegative number')
+    p_computed = f_survival_general(f_value, df1, df2)
+    p_low = f_survival_general(f_value + f_half_unit, df1, df2)
+    p_high = f_survival_general(max(0.0, f_value - f_half_unit), df1, df2)
+    reported_low = max(0.0, reported_p - p_half_unit)
+    reported_high = min(1.0, reported_p + p_half_unit)
+    consistent = p_low <= reported_high and p_high >= reported_low
+    return {
+        'F': f_value, 'df1': df1, 'df2': df2, 'reported_p': reported_p,
+        'recomputed_p': p_computed,
+        'p_range_allowing_F_rounding': [p_low, p_high],
+        'p_range_allowing_reported_p_rounding': [reported_low, reported_high],
+        'consistent_after_both_roundings': consistent,
+        'discrepancy': not consistent,
+    }

@@ -5,7 +5,8 @@ from pathlib import Path
 
 from p77_metric_guards import (
     UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, canonical_record,
-    classification_metrics, duplicate_report, ratio_metric, recall_metric,
+    classification_metrics, duplicate_report, f_p_discrepancy, f_tail_crosscheck,
+    ratio_metric, recall_metric,
 )
 
 
@@ -88,6 +89,37 @@ class DuplicateRecordTests(unittest.TestCase):
             canonical_record([1, 2])
         with self.assertRaises(TypeError):
             duplicate_report([1, 2])
+
+
+class FTailCrosscheckTests(unittest.TestCase):
+    def test_closed_form_and_beta_agree_when_numerator_df_is_2(self):
+        for f_value, df2 in ((0.0, 10), (1.08, 10), (27.68, 10), (5.0, 7)):
+            got = f_tail_crosscheck(f_value, 2, df2)
+            self.assertTrue(got['agree'])
+            self.assertLessEqual(got['abs_delta'], 1e-12)
+
+    def test_w67_geo_printed_p_is_outside_rounding(self):
+        got = f_p_discrepancy(1.08, 2, 10, 0.439, 0.005, 0.0005)
+        self.assertAlmostEqual(got['recomputed_p'], 0.376124934671626, places=12)
+        self.assertFalse(got['consistent_after_both_roundings'])
+        self.assertTrue(got['discrepancy'])
+
+    def test_w67_biosample_negative_control_is_consistent(self):
+        got = f_p_discrepancy(27.68, 2, 10, 0.0001, 0.005, 0.00005)
+        self.assertTrue(got['consistent_after_both_roundings'])
+        self.assertFalse(got['discrepancy'])
+
+    def test_general_df_path_and_invalid_arguments(self):
+        got = f_tail_crosscheck(2.0, 3, 12)
+        self.assertNotIn('agree', got)
+        self.assertAlmostEqual(got['p_general'],
+                               f_p_discrepancy(2.0, 3, 12, 0.2)['recomputed_p'])
+        with self.assertRaises(ValueError):
+            f_p_discrepancy(1.08, 2, 10, 1.4)
+        with self.assertRaises(ValueError):
+            f_p_discrepancy(-1.0, 2, 10, 0.5)
+        with self.assertRaises(ValueError):
+            f_p_discrepancy(1.0, 2, 10, 0.5, -0.1, 0.0005)
 
 
 if __name__ == '__main__':
