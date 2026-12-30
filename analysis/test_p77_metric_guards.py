@@ -48,11 +48,11 @@ class UndefinedMetricTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recall_metric(2, 1)
         with self.assertRaises(ValueError):
-            ratio_metric(-1, 2)
+            ratio_metric('r', -1, 2)
         with self.assertRaises(ValueError):
-            ratio_metric(1, float('nan'))
+            ratio_metric('r', 1, float('nan'))
         with self.assertRaises(ValueError):
-            ratio_metric(True, 2)
+            ratio_metric('r', True, 2)
         with self.assertRaises(ValueError):
             classification_metrics(1, -1, 0)
         with self.assertRaises(ValueError):
