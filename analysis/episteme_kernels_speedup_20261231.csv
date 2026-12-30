@@ -1,0 +1,16 @@
+key,workload,case,calls,repeat,python_ms,kernel_ms,speedup,parity
+w66_label_scan,w66_shift_scan,label_consistency_scan 3 cancers x 800 rows x 800 offsets,2400,3,478.538271,4.85041,98.659,exact
+w66_reversal_scan,w66_shift_scan,reversal_scan 800 rows x 800 offsets x 3 metrics,800,3,2139.777812,8.93508,239.481,exact
+w66_combined,w66_shift_scan,audit circular-shift scans combined,3200,3,2735.848047,13.485719,202.87,exact
+w72_ordering,w72_receipt_audit,ordering_invariance 720 permutations,720,20,18.073414,7.851019,2.302,exact
+w72_subset,w72_receipt_audit,subset_scan 684 RM-ANOVA blocks,684,20,7.784989,2.167635,3.591,exact
+w72_df_grid,w72_receipt_audit,df_grid_scan 600 df pairs + 200 bisection steps,800,20,3.296415,0.75616,4.359,exact
+w72_audit,w72_receipt_audit,full receipt-only audit (q1-q4),1,20,30.855183,11.610474,2.658,exact
+calculate_single,kernel_micro,W68 calculate 6x3 matrix,1,2000,0.01616,0.00484,3.339,exact
+f_survival_single,kernel_micro,"W71 f_survival_general(1.08, 2, 10)",1,2000,0.00345,0.00182,1.896,exact
+f_p_discrepancy,metric_guards,"f_p_discrepancy(1.08, 2, 10, .439)",1,2000,0.01191,0.00665,1.791,exact
+f_tail_crosscheck,metric_guards,"f_tail_crosscheck(1.08, 2, 10)",1,2000,0.00427,0.00254,1.681,exact
+duplicate_report_2400,metric_guards,"duplicate_report 2,400 records (W67 fixture)",2400,5,6.933689,,,n/a (no kernel)
+duplicate_report_50000,metric_guards,"duplicate_report 50,000 records",1,3,164.54064,,,n/a (no kernel)
+wilson_interval,metric_guards,"wilson_interval(19, 20)",1,500,0.00119,,,n/a (no kernel)
+prompt_sensitivity_spread,metric_guards,prompt_sensitivity_spread 1000x10,1,20,1.976794,,,n/a (no kernel)
