@@ -1,0 +1,19 @@
+{
+  "name": "episteme-receipt-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strict TypeScript validator, cross-check and static HTML report for the EPISTEME P77 guard and W72 audit receipts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test dist/test/*.test.js",
+    "check": "node dist/src/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
