@@ -1,0 +1,11 @@
+[package]
+name = "episteme-kernels"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Standard-library-only native kernels for measured EPISTEME P77 Python hot loops"
+license = "MIT"
+
+[lib]
+name = "episteme_kernels"
+crate-type = ["rlib", "cdylib"]

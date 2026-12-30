@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+crates/*/target/
+crates/*/Cargo.lock
+console/node_modules/
