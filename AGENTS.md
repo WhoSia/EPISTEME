@@ -37,6 +37,11 @@ Shared by every AI working here (GPT and Claude). Chat memory does not carry ove
 - When finishing: if a result, counterexample, correction or method would change another project's next step, append a telegram (`RT-YYYYMMDD-NNN`, following the rules on that page) and add its line to the open list. Otherwise send no telegram: if a study note or result touches another project without changing its next step, set 「연결 대기」 to that project on the study note with a one-line 「연결 메모」. Never leave a cross-project link only in a chat report.
 - Without Notion access, write "Inbox unchecked" in the report.
 
+## Cross-agent harness pointers (`WhoSia/dispatch-hub`, `pickle_only: false`)
+- Task routing: `WhoSia/dispatch-hub@f739865` `rules/HARNESS_INDEX.json` (sha256 `933bbff2723582794c01beba145f1135632d699b41fd15e7db4f6cf3351f6c9b`) and its `AGENTS.md`; read only the rule slice the index names for the task type. Harness Pack v3/v4 rule files declare `pickle_only: false` and `agent_compatibility`.
+- Zero-token knowledge loop before substantive research: `node tools/knowledge_query.mjs --lab EPISTEME` and `--ledger` (Node >= 20, stdlib only, 800-token cap).
+- These are cross-agent pointers only and do not override this repository's contract (`GOVERNANCE.md`, `AGENTS.md`, `CLAUDE.md`, `workflow/WORKFLOW_FROM_ZERO.md`, `STRATEGY_P77_CURRENT.md`).
+
 ## Anti-Drift & Lean Context (H33)
 - Pin at start (immutable across compactions): write 3–5 lines once — `GOAL` (exact user outcome), `KEEP/BAN` (hard constraints & exact IDs/terms), `VERIFY` (done criteria) — never paraphrase from summary memory; re-read the pinned block after any compaction/long gap.
 - Log short, pointer-first: ≤1 line per step (`fact + ID/path/commit/hash + delta`); no prose recaps, pasted outputs, or stacked history (details live in Git/Drive/receipt).
