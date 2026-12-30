@@ -14,6 +14,7 @@ import sys
 import zipfile
 
 from p77_w65_query_parser_sensitivity import CONFIG, ZIP_SHA256, parse_stream
+import episteme_kernels
 
 MODES = {
     "exact": (False, False),
@@ -80,6 +81,80 @@ def reversal(model, source, labels, query, metric):
     return sign(delta(False)) * sign(delta(True)) == -1
 
 
+def label_consistency_scan(rows, labels):
+    """Return [label_consistency(rows, rotate(labels, k)) for k in range(len(labels))].
+
+    The tissue token of each row is normalised once (it does not change across
+    rotations) and the O(n^2) token x label counting runs in the Rust kernel
+    when available; otherwise the Python loop is used unchanged.
+    """
+    if len(rows) != len(labels) or not rows:
+        raise ValueError('Source-label position mismatch')
+    n = len(rows)
+    token_index = {}
+    tokens = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('BioSample'), dict):
+            raise ValueError('Missing original metadata')
+        v = row['BioSample'].get('tissue')
+        token = v.strip().casefold() if isinstance(v, str) else '<missing>'
+        if token not in token_index:
+            token_index[token] = len(token_index)
+        tokens.append(token_index[token])
+    label_index = {}
+    label_ids = []
+    try:
+        for label in labels:
+            if label not in label_index:
+                label_index[label] = len(label_index)
+            label_ids.append(label_index[label])
+    except TypeError:
+        return [label_consistency(rows, rotate(labels, k)) for k in range(n)]
+    native = episteme_kernels.label_shift_scan(tokens, label_ids, len(token_index), len(label_index))
+    if native is None:
+        return [label_consistency(rows, rotate(labels, k)) for k in range(n)]
+    conflict, repeat, multi = native
+    distinct = len(token_index)
+    return [{'distinct_normalized_tissue_values': distinct,
+             'tissue_values_with_multiple_labels': multi[k],
+             'minority_label_rows_within_same_tissue': conflict[k],
+             'rows_with_other_same_tissue_rows': repeat[k]} for k in range(n)]
+
+
+def reversal_scan(model, source, labels, query):
+    """Return {'precision': [...], 'recall': [...], 'f1': [...]} reversal flags per circular offset.
+
+    Entry k equals reversal(model, source, rotate(labels, k), query, metric).
+    Hit flags are computed once in Python with contains(); the O(n^2) shift
+    comparison runs in the Rust kernel when available.
+    """
+    if len(model) != 800 or len(source) != 800 or len(labels) != 800:
+        raise ValueError('A verified 800-row positional pairing is required')
+    for rows in (model, source):
+        if any(not isinstance(r, dict) or layer not in r
+               for r in rows for layer in ('LLM+CEDAR', 'BioSample')):
+            raise ValueError('Missing layer or malformed record')
+
+    def flags(rows, layer, normalize):
+        return [1 if contains(r[layer], query, False, normalize) else 0 for r in rows]
+
+    model_exact = flags(model, 'LLM+CEDAR', False)
+    model_norm = flags(model, 'LLM+CEDAR', True)
+    source_exact = flags(source, 'BioSample', False)
+    source_norm = flags(source, 'BioSample', True)
+    truth = [1 if label == query else 0 for label in labels]
+    native = episteme_kernels.reversal_scan(model_exact, model_norm, source_exact,
+                                            source_norm, truth)
+    if native is None:
+        return {metric: [reversal(model, source, rotate(labels, k), query, metric)
+                         for k in range(len(labels))]
+                for metric in ('precision', 'recall', 'f1')}
+    precision, recall_flags, f1_flags = native
+    return {'precision': [bool(v) for v in precision],
+            'recall': [bool(v) for v in recall_flags],
+            'f1': [bool(v) for v in f1_flags]}
+
+
 def audit(archive_path):
     raw = Path(archive_path).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -131,7 +206,7 @@ def audit(archive_path):
     # Shifting labels is a falsification diagnostic, not a randomization null or p-value.
     controls = {}
     for cancer, (rows, labels) in rows_and_labels.items():
-        values = [label_consistency(rows, rotate(labels, k)) for k in range(800)]
+        values = label_consistency_scan(rows, labels)
         controls[cancer] = {
             'original': values[0],
             'number_of_circular_offsets_with_zero_tissue_conflicts': sum(
@@ -142,14 +217,12 @@ def audit(archive_path):
                 v['minority_label_rows_within_same_tissue'] for v in values[1:]),
         }
     ovarian_rows, ovarian_labels = rows_and_labels['ovarian']
+    ovarian_scan = reversal_scan(ovarian_rows, ovarian_rows, ovarian_labels, 'blood')
     ovarian_rank_negative_control = {}
     for metric in ('recall', 'f1'):
         ovarian_rank_negative_control[metric] = {
-            'rank_reversal_at_recorded_position': reversal(
-                ovarian_rows, ovarian_rows, ovarian_labels, 'blood', metric),
-            'rank_reversals_under_all_800_circular_offsets': sum(
-                reversal(ovarian_rows, ovarian_rows, rotate(ovarian_labels, k), 'blood', metric)
-                for k in range(800)),
+            'rank_reversal_at_recorded_position': ovarian_scan[metric][0],
+            'rank_reversals_under_all_800_circular_offsets': sum(ovarian_scan[metric]),
         }
     if cells != 56 or rank_contrasts != 108:
         raise ValueError('Unexpected data/model/query accounting')

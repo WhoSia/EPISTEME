@@ -15,6 +15,7 @@ from pathlib import Path
 
 import episteme_kernels
 import p77_metric_guards as guards
+import p77_w66_parser_factorial_and_label_court as w66
 import p77_w68_zero_support_statistics as w68
 import p77_w71_workbook_source_reconciliation as w71
 import p77_w72_receipt_only_fingerprint_replication as w72
@@ -163,6 +164,79 @@ class CommittedReceiptParityTests(unittest.TestCase):
                 result = w72.audit()
                 for key in keys:
                     self.assertEqual(result[key], stored[key], key)
+
+
+class LabelScanParityTests(unittest.TestCase):
+    def test_small_edge_cases(self):
+        rows = [
+            {'BioSample': {'tissue': 'Blood'}},
+            {'BioSample': {'tissue': ' blood '}},
+            {'BioSample': {'tissue': 'BLOOD'}},
+            {'BioSample': {'tissue': None}},
+            {'BioSample': {}},
+            {'BioSample': {'tissue': 'Straße'}},
+            {'BioSample': {'tissue': 'STRASSE'}},
+        ]
+        labels = ['blood', 'lung', 'blood', 'blood', 'ovary', 'blood', 'lung']
+        expected = [w66.label_consistency(rows, w66.rotate(labels, k)) for k in range(len(labels))]
+        self.assertEqual(w66.label_consistency_scan(rows, labels), expected)
+        single = [{'BioSample': {'tissue': 'lung'}}]
+        self.assertEqual(w66.label_consistency_scan(single, ['lung']),
+                         [w66.label_consistency(single, ['lung'])])
+
+    def test_seeded_800_rows(self):
+        rng = random.Random(42)
+        tokens = ['blood', 'lung', 'liver', 'ovary', 'unknown', 'Blood', ' blood ', 'BLOOD']
+        rows = [{'BioSample': {'tissue': rng.choice(tokens) if rng.random() > 0.02 else None}}
+                for _ in range(800)]
+        labels = [rng.choice(['blood', 'lung', 'liver', 'ovary', 'unknown']) for _ in range(800)]
+        expected = [w66.label_consistency(rows, w66.rotate(labels, k)) for k in range(800)]
+        self.assertEqual(w66.label_consistency_scan(rows, labels), expected)
+        with KernelSwitch('0'):
+            self.assertEqual(w66.label_consistency_scan(rows, labels), expected)
+
+    def test_errors_match_python(self):
+        for rows, labels in (([], []), ([{'BioSample': {}}], []),
+                             ([{'BioSample': {}}, {'BioSample': {}}], ['a']),
+                             ([{'BioSample': 'x'}], ['a'])):
+            with self.assertRaises(ValueError) as caught:
+                w66.label_consistency_scan(rows, labels)
+            with self.assertRaises(ValueError) as expected:
+                w66.label_consistency(rows, labels)
+            self.assertEqual(str(caught.exception), str(expected.exception))
+
+
+class ReversalScanParityTests(unittest.TestCase):
+    def _rows(self, seed):
+        rng = random.Random(seed)
+        tokens = ['blood', 'lung', 'liver', 'ovary', 'unknown', 'Blood', ' blood ']
+        return [{'BioSample': {'tissue': rng.choice(tokens)},
+                 'LLM+CEDAR': {'tissue': rng.choice(tokens)}} for _ in range(800)]
+
+    def test_seeded_800_rows_matches_python_loop(self):
+        rows = self._rows(2026)
+        rng = random.Random(99)
+        labels = [rng.choice(['blood', 'lung', 'liver', 'ovary', 'unknown']) for _ in range(800)]
+        expected = {metric: [w66.reversal(rows, rows, w66.rotate(labels, k), 'blood', metric)
+                             for k in range(800)]
+                    for metric in ('precision', 'recall', 'f1')}
+        self.assertEqual(w66.reversal_scan(rows, rows, labels, 'blood'), expected)
+        with KernelSwitch('0'):
+            self.assertEqual(w66.reversal_scan(rows, rows, labels, 'blood'), expected)
+
+    def test_validation_errors_match_python(self):
+        rows = self._rows(1)
+        labels = ['blood'] * 800
+        with self.assertRaisesRegex(ValueError, '800'):
+            w66.reversal_scan(rows[:799], rows[:799], labels, 'blood')
+        with self.assertRaisesRegex(ValueError, '800'):
+            w66.reversal_scan(rows, rows, labels[:799], 'blood')
+        missing = [{'BioSample': {'tissue': 'blood'}} for _ in range(800)]
+        with self.assertRaisesRegex(ValueError, 'Missing layer'):
+            w66.reversal_scan(missing, rows, labels, 'blood')
+        bad_layer = [{'BioSample': {'tissue': 'blood'}, 'LLM+CEDAR': 'x'} for _ in range(800)]
+        with self.assertRaisesRegex(ValueError, 'dictionary'):
+            w66.reversal_scan(bad_layer, rows, labels, 'blood')
 
 
 class FallbackSwitchTests(unittest.TestCase):
