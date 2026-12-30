@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 
 from p77_metric_guards import (
-    UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, classification_metrics,
-    ratio_metric, recall_metric,
+    UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, canonical_record,
+    classification_metrics, duplicate_report, ratio_metric, recall_metric,
 )
 
 
@@ -59,6 +59,35 @@ class UndefinedMetricTests(unittest.TestCase):
             aggregate_defined([])
         with self.assertRaises(ValueError):
             aggregate_defined([{'value': 1}])
+
+
+class DuplicateRecordTests(unittest.TestCase):
+    def test_w67_fixture_2400_rows_2309_distinct_91_repeats(self):
+        records = [{'position': index % 2309} for index in range(2400)]
+        rep = duplicate_report(records)
+        self.assertEqual(rep['total'], 2400)
+        self.assertEqual(rep['distinct'], 2309)
+        self.assertEqual(rep['duplicates'], 91)
+        self.assertAlmostEqual(rep['duplicate_rate'], 91 / 2400)
+        self.assertEqual(rep['repeated_groups'], 91)
+
+    def test_key_order_is_canonical(self):
+        self.assertEqual(canonical_record({'b': 2, 'a': 1}), '{"a":1,"b":2}')
+        rep = duplicate_report([{'a': 1, 'b': [2, 3]}, {'b': [2, 3], 'a': 1}])
+        self.assertEqual((rep['distinct'], rep['duplicates']), (1, 1))
+
+    def test_different_payload_is_not_a_duplicate(self):
+        rep = duplicate_report([{'a': 1}, {'a': 2}])
+        self.assertEqual(rep['duplicates'], 0)
+        self.assertEqual(rep['duplicate_rate'], 0.0)
+
+    def test_empty_and_invalid_inputs(self):
+        empty = duplicate_report([])
+        self.assertEqual((empty['total'], empty['duplicate_rate']), (0, 0.0))
+        with self.assertRaises(TypeError):
+            canonical_record([1, 2])
+        with self.assertRaises(TypeError):
+            duplicate_report([1, 2])
 
 
 if __name__ == '__main__':
