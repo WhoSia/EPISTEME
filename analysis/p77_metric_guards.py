@@ -271,3 +271,18 @@ def prompt_sensitivity_spread(rows, threshold=15.0):
             'median_spread': median, 'threshold': threshold,
             'n_at_or_above_threshold': at_or_above,
             'fraction_at_or_above_threshold': at_or_above / len(spreads)}
+
+
+# W68 four-stage separation: representation fidelity -> retrievability ->
+# standard adoption -> scientific testability. Improving one stage is not
+# evidence for the next.
+FOUR_STAGE_SEPARATION = {
+    'representation_fidelity': '표현 충실도',
+    'retrievability': '검색 가능성',
+    'standard_adoption': '표준 채택',
+    'scientific_testability': '과학적 검증 가능성',
+}
+
+# Eight-stage autonomous research loop harvested with Q64 (8—20261111.md).
+EIGHT_STAGE_RESEARCH_LOOP = ('Discover', 'Plan', 'Acquire', 'Analyze', 'Verify',
+                             'Adjudicate', 'Preserve', 'Iterate')

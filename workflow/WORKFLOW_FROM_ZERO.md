@@ -114,6 +114,11 @@
 
 **표현 규율(하드 룰)**: `DISCREPANCY`를 "fraud/manipulation/false"라고 쓰지 않는다. "not explained by rounding", "conditional on …", "we did not obtain the authors' original analysis scripts"를 문장에 둔다. 자기정정은 새 주장보다 **먼저** 쓴다.
 
+### 4.1 4단계 분리 모델 · 8단계 자율 연구 루프 (2026-12-30, W68·Q64)
+
+- **4단계 분리 모델 (W68)**: `표현 충실도 → 검색 가능성 → 표준 채택 → 과학적 검증 가능성`. 앞 단계의 개선(라벨 복원, 질의 정규화 등)은 다음 단계의 증거가 아니다.
+- **8단계 자율 연구 루프**: `Discover → Plan → Acquire → Analyze → Verify → Adjudicate → Preserve → Iterate`. 각 단계 수치 산출물은 `analysis/p77_metric_guards.py`의 결정론 가드로 검사한다: `0/0` 미정의 지표는 `value=None`+`defined=False`, 동일 JSON 중복률, F-tail p 교차검증, Wilson 95% 신뢰하한, 다중시드·프롬프트 민감도 스프레드.
+
 ---
 
 ## 5. W 단위 보고서 형식 (고정 템플릿)

@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 
 from p77_metric_guards import (
-    UNDEFINED_ZERO_DENOMINATOR, aggregate_defined, canonical_record,
-    classification_metrics, duplicate_report, f_p_discrepancy, f_tail_crosscheck,
-    prompt_sensitivity_spread, ratio_metric, recall_metric, seed_variance_summary,
-    wilson_interval,
+    EIGHT_STAGE_RESEARCH_LOOP, FOUR_STAGE_SEPARATION, UNDEFINED_ZERO_DENOMINATOR,
+    aggregate_defined, canonical_record, classification_metrics, duplicate_report,
+    f_p_discrepancy, f_tail_crosscheck, prompt_sensitivity_spread, ratio_metric,
+    recall_metric, seed_variance_summary, wilson_interval,
 )
 
 
@@ -189,6 +189,35 @@ class SpreadTests(unittest.TestCase):
             prompt_sensitivity_spread([])
         with self.assertRaises(ValueError):
             prompt_sensitivity_spread([[1.0, 2.0]], threshold=-1.0)
+
+
+class StageModelHookTests(unittest.TestCase):
+    def test_four_stage_separation_order_and_labels(self):
+        self.assertEqual(list(FOUR_STAGE_SEPARATION),
+                         ['representation_fidelity', 'retrievability',
+                          'standard_adoption', 'scientific_testability'])
+        self.assertEqual(list(FOUR_STAGE_SEPARATION.values()),
+                         ['표현 충실도', '검색 가능성', '표준 채택', '과학적 검증 가능성'])
+
+    def test_eight_stage_research_loop(self):
+        self.assertEqual(len(EIGHT_STAGE_RESEARCH_LOOP), 8)
+        self.assertEqual(EIGHT_STAGE_RESEARCH_LOOP[0], 'Discover')
+        self.assertEqual(EIGHT_STAGE_RESEARCH_LOOP[-1], 'Iterate')
+
+    def test_workflow_doc_matches_stage_hooks(self):
+        doc = (Path(__file__).resolve().parent.parent / 'workflow' /
+               'WORKFLOW_FROM_ZERO.md').read_text(encoding='utf-8')
+        for label in FOUR_STAGE_SEPARATION.values():
+            self.assertIn(label, doc)
+        for stage in EIGHT_STAGE_RESEARCH_LOOP:
+            self.assertIn(stage, doc)
+
+    def test_agents_md_points_to_dispatch_hub_without_overriding(self):
+        text = (Path(__file__).resolve().parent.parent / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('dispatch-hub', text)
+        self.assertIn('HARNESS_INDEX.json', text)
+        self.assertIn('pickle_only: false', text)
+        self.assertIn('do not override this repository', text)
 
 
 if __name__ == '__main__':
