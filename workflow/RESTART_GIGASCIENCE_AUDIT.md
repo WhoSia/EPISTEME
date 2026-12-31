@@ -3,7 +3,7 @@
 **작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 재가동을 맡는 Claude·GPT
 **위치** `WhoSia/EPISTEME` `main` → `workflow/RESTART_GIGASCIENCE_AUDIT.md`
-**현재 상태(스냅샷)** 최신 과학 작업 **W74 (2026-12-31)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**; 2026-12-29 W72: 활성 **16개 그대로**; 2026-12-31 W74: A10 종결 → 활성 **15개 = F7 / A5 / B3**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
+**현재 상태(스냅샷)** 최신 과학 작업 **W75 (2026-12-31)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**; 2026-12-29 W72: 활성 **16개 그대로**; 2026-12-31 W74: A10 종결 → 활성 **15개 = F7 / A5 / B3**; 2026-12-31 W75: A12 날짜 아카이브 8/8 확인·NARROWED, A02 404 재확인·저자 전용 → 활성 **15개 = F7 / A5 / B3** 그대로). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
 **근거** `RESEARCH_STATUS.md`(W50~W68), `active/p77_w56_20261121_missing_source_register_21.md`, `active/p77_w53_20261121_director_decision.md`, `active/p77_w60/w64/w65/w66/w66b/w67/w68_*.md`, `README.md`.
 
 > ⚠️ 18줄 표의 **원문 목록은 Notion P77 원장**에 있다. 이 문서의 18줄은 저장소 기록(W56 21줄 등록부 − W60에서 A05·A06 해소 − W66에서 A09 종결 = 18, W65가 "F01–F07, A02–A04, A08, A10, A12" + "B04–B06, (B10/B11)"로 명시)에서 **재구성**한 것이다. 작업 시작 시 Notion 원장 원문과 항목명·상태를 한 번 대조하라(다르면 Notion이 우선).
@@ -62,12 +62,12 @@
 
 | ID | 공백 | 1차 경로 | 현재 상태 | 이번 재가동에서 할 일 | 우선순위 |
 |---|---|---|---|---|---:|
-| A02 | GenCDE 정확 릴리스 SHA·모델/프롬프트/임계값·평가된 31데이터셋 스냅샷 | `datatecnica/GenCDE` (GitHub API 이전 404) | 미확보 | 공개 저장소 현재 상태 재확인(1회); 없으면 "저자 전용"으로 표기 | 중 |
+| A02 | GenCDE 정확 릴리스 SHA·모델/프롬프트/임계값·평가된 31데이터셋 스냅샷 | `datatecnica/GenCDE` (GitHub API 이전 404) | 미확보 — 2026-12-31 W75 재확인: GitHub 404·미러/Wayback 없음, 후속 `RoP_biomedical`(2026-05-13)은 다른 어휘 파이프라인 → **저자 전용** | 공개 저장소 현재 상태 재확인(1회); 없으면 "저자 전용"으로 표기 | 중 |
 | A03 | Long 2026 샘플/필드 수준 전문가 편집 결정·판정 프로토콜 | Long 2026 DOI | 미확보 | 부속물·데이터 가용성 문 확인 | 중 |
 | A04 | FAIRkit 사이트 사용·후속 지역사회 표준 선택·연결 기관의 독립 시험 결과 | CDE browser | 미확보 | P77 인과 트랙 전용. 감사 보고서엔 범위 밖 | P77 인과 |
 | **A08** | **저자 워크북 배후의 정확한 accession/study/query/model 결합과 원 스크립트** | Sundaram 2026 DOI | 미확보 — **최우선**. W67: "6×3 recall 행렬, 800멤버 서브코호트 목록, 실제 독립 실행 ID". W68이 3개 요청으로 좁힘: **(a)** 원 라벨 생성기(liver/ovarian 우선순위·약어 처리, 누락된 liver GEO 라벨) **(b)** 쿼리별 TP/FP/FN + zero-support 규약 명시 **(c)** 원 6×3 통계 입력과 model/run/cell 정체 | **W69 첫 작업**: §5의 저자 요청 초안으로 (a)(b)(c)를 문서화 → 사용자 승인 후 발송. 확보 시 ANOVA·Friedman·Holm·공분산 구형성 재실행; 미확보 시 "공개 데이터만으로 재현 불가"로 원고 고정 | **1** |
 | A10 | Ikeda Table 4의 정확한 MetaSRA 평가 입력·실행 가능 코드/버전 | `sh-ikeda/MetaSRA-pipeline` | **종결 (W74, 2026-12-31)**: Zenodo v1 출력·testset MD5 핀, 저자 AWK로 Table 4 8/8 재현(다중 후보 출력을 not unique→미매핑) | 완료 — A12만 잔여 | 3 |
-| A12 | 정확한 MetaSRA 온톨로지 덤프·초기 소스 스냅샷·실행 환경 | `deweylab/MetaSRA-pipeline` | 미확보 | 206/422 레코드 재생에 필요; 후순위 | 3 |
+| A12 | 정확한 MetaSRA 온톨로지 덤프·초기 소스 스냅샷·실행 환경 | `deweylab/MetaSRA-pipeline` | **OPEN — NARROWED (W75)**: 8/8 소스에 2025-02-24 이전 날짜 아카이브 존재(Uberon v2025-01-15·DOID v2025-02-03·EFO v3.75.0·Cellosaurus rel51·CL v2025-02-13·ChEBI rel244·UO 2023-05-23·ORDO 4.6 zip)+2024 Lexicon; 저자 다운로드 날짜 미공개·ext.obo/ORDO 4.4 URL 소실·pip 미고정 | 206/422 레코드 재생에 필요; 후순위 | 3 |
 
 ### B — 비AI 문헌·데이터/기술 대조 (5개)
 
@@ -91,6 +91,8 @@
 **2026-12-31 W73 갱신**: B04–B06 PNNL 평가 CSV 출처 법정(탐색). PNNL-38797 §3.0은 landing 경로만 기재(버전·파일명·날짜 없음). B04 ESS-DIVE v3(CC BY 4.0), B05 CC0·버전 없음, B06 노드 경로 열림(DOI·라이선스 없음), 바이트 0, 공백 변화 없음. 근거: `evidence/p77_w73_b04_b06_provenance_check_20261231.json`, `active/p77_w73_20261231_b04_b06_pnnl_evaluator_csv_provenance_court.md`.
 
 **2026-12-31 W74 갱신**: Ikeda 2025 Table 4 다중 후보 규약 법정(검증). **A10 종결**. Zenodo v1 평가파일 4개 MD5 핀 재확인, 저자 AWK(`sh-ikeda/bsllmner` 2f2bc0b0)로 MetaSRA 다중 후보 10행(오답 7·누락 3)을 not unique→미매핑 처리하면 게재 Table 4 MetaSRA 행 4/4 재현(.903361/.721477/.781768/.937086), LLM-assisted 행 4/4(.923333/.929530/.940000/.933775) → Table 4 8/8. 다중 후보를 원문 그대로 단일 CVCL로 채점하면 W51의 .867/.721/.795/.927. 정수 유일해 [215, 23, 283, 79]. 활성 공백 **16 → 15 = F7/A5/B3**(F01–F07, A02, A03, A04, A08, A12, B04–B06). A12(ontology 덤프) 잔여. 근거: `analysis/p77_w74_ikeda_table4_receipt.json`, `active/p77_w74_20261231_ikeda_table4_convention_court.md`.
+
+**2026-12-31 W75 갱신**: A12 MetaSRA ontology 스냅샷 핀 법정 + A02 GenCDE 재확인(탐색). 공개 HTTP/API 메타데이터만. A12: 코드 핀 확보(fork e0c99283, bsllmner 2f2bc0b0, Ikeda 2025가 SWH 스냅샷 2건 인용), 8/8 ontology 소스에 2025-02-24 이전 날짜 아카이브 존재(Uberon v2025-01-15, DOID v2025-02-03, EFO v3.75.0, Cellosaurus rel51 Zenodo 14527217, CL v2025-02-13, ChEBI rel244, UO 2023-05-23→2026-01-09 불변, ORDO 4.6 zip)+2024 Lexicon; 그러나 저자 다운로드 날짜 미공개·ext.obo(403)/ORDO 4.4 URL(404)·pip 미고정 → **A12 OPEN — NARROWED**(IRRECOVERABLE 아님). A02: GenCDE GitHub 404, 미러·Wayback 없음, 후속 RoP_biomedical(2026-05-13)은 다른 어휘 파이프라인 → **A02 OPEN — 저자 전용**. 활성 공백 **15 = F7/A5/B3 그대로**. 근거: `analysis/p77_w75_a12_a02_receipt.json`, `active/p77_w75_20261231_a12_ontology_pin_and_a02_gencde_court.md`.
 
 ---
 
