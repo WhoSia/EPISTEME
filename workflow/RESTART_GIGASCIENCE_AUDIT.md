@@ -3,7 +3,7 @@
 **작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 재가동을 맡는 Claude·GPT
 **위치** `WhoSia/EPISTEME` `main` → `workflow/RESTART_GIGASCIENCE_AUDIT.md`
-**현재 상태(스냅샷)** 최신 과학 작업 **W72 (2026-12-29)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**; 2026-12-29 W72: 활성 **16개 그대로**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
+**현재 상태(스냅샷)** 최신 과학 작업 **W74 (2026-12-31)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**; 2026-12-29 W72: 활성 **16개 그대로**; 2026-12-31 W74: A10 종결 → 활성 **15개 = F7 / A5 / B3**). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
 **근거** `RESEARCH_STATUS.md`(W50~W68), `active/p77_w56_20261121_missing_source_register_21.md`, `active/p77_w53_20261121_director_decision.md`, `active/p77_w60/w64/w65/w66/w66b/w67/w68_*.md`, `README.md`.
 
 > ⚠️ 18줄 표의 **원문 목록은 Notion P77 원장**에 있다. 이 문서의 18줄은 저장소 기록(W56 21줄 등록부 − W60에서 A05·A06 해소 − W66에서 A09 종결 = 18, W65가 "F01–F07, A02–A04, A08, A10, A12" + "B04–B06, (B10/B11)"로 명시)에서 **재구성**한 것이다. 작업 시작 시 Notion 원장 원문과 항목명·상태를 한 번 대조하라(다르면 Notion이 우선).
@@ -66,7 +66,7 @@
 | A03 | Long 2026 샘플/필드 수준 전문가 편집 결정·판정 프로토콜 | Long 2026 DOI | 미확보 | 부속물·데이터 가용성 문 확인 | 중 |
 | A04 | FAIRkit 사이트 사용·후속 지역사회 표준 선택·연결 기관의 독립 시험 결과 | CDE browser | 미확보 | P77 인과 트랙 전용. 감사 보고서엔 범위 밖 | P77 인과 |
 | **A08** | **저자 워크북 배후의 정확한 accession/study/query/model 결합과 원 스크립트** | Sundaram 2026 DOI | 미확보 — **최우선**. W67: "6×3 recall 행렬, 800멤버 서브코호트 목록, 실제 독립 실행 ID". W68이 3개 요청으로 좁힘: **(a)** 원 라벨 생성기(liver/ovarian 우선순위·약어 처리, 누락된 liver GEO 라벨) **(b)** 쿼리별 TP/FP/FN + zero-support 규약 명시 **(c)** 원 6×3 통계 입력과 model/run/cell 정체 | **W69 첫 작업**: §5의 저자 요청 초안으로 (a)(b)(c)를 문서화 → 사용자 승인 후 발송. 확보 시 ANOVA·Friedman·Holm·공분산 구형성 재실행; 미확보 시 "공개 데이터만으로 재현 불가"로 원고 고정 | **1** |
-| A10 | Ikeda Table 4의 정확한 MetaSRA 평가 입력·실행 가능 코드/버전 | `sh-ikeda/MetaSRA-pipeline` | 미확보 (게재 .903 vs 저장 .867 정밀도 차이) | fork 현황 1회 확인 | 3 |
+| A10 | Ikeda Table 4의 정확한 MetaSRA 평가 입력·실행 가능 코드/버전 | `sh-ikeda/MetaSRA-pipeline` | **종결 (W74, 2026-12-31)**: Zenodo v1 출력·testset MD5 핀, 저자 AWK로 Table 4 8/8 재현(다중 후보 출력을 not unique→미매핑) | 완료 — A12만 잔여 | 3 |
 | A12 | 정확한 MetaSRA 온톨로지 덤프·초기 소스 스냅샷·실행 환경 | `deweylab/MetaSRA-pipeline` | 미확보 | 206/422 레코드 재생에 필요; 후순위 | 3 |
 
 ### B — 비AI 문헌·데이터/기술 대조 (5개)
@@ -79,7 +79,7 @@
 | B10 | Courtot et al. 2022 BioSamples **+** Davis & Meltzer 2007 GEOquery 원문 PDF(1개 레거시 ID 아래 2편) | DOI 10.1093/nar/gkab1046 · 10.1093/bioinformatics/btm254 | **종결 (W70, 2026-12-25)**: Courtot 2022 + Davis & Meltzer 2007 `10_PAPERS` 실물·SHA·1쪽 확인 | 완료 — `10_PAPERS` 확인 | 4 |
 | B11 | DataSHaPER 2011 **+** Maelstrom 2017 **+** Rolland 2015 원문 PDF(1개 ID 아래 3편) | DOI 10.1093/ije/dyr106 · 10.1093/ije/dyw075 · PubMed 26589709 | **종결 (W70, 2026-12-25)**: Fortier 2011·Fortier 2017 + Rolland 2015 `10_PAPERS` 실물·SHA·1쪽 확인 | 완료 — `10_PAPERS` 확인 | 4 |
 
-**종결·해소된 항목(다시 요청 금지)**: A05·A06 (W60 Zenodo v1/v2/v3 Drive 확보·33/33 동일); A09 (W66 9/9 심사 패킷); B02 Moore 2021·B09 Gonçalves & Musen 2019 (W56 10_PAPERS 입고); W55 원문 7건; CRI ZIP·PNAS 비평 3편·ISSP 관련 원문.
+**종결·해소된 항목(다시 요청 금지)**: A05·A06 (W60 Zenodo v1/v2/v3 Drive 확보·33/33 동일); A09 (W66 9/9 심사 패킷); A10 (W74 Table 4 8/8 재현·종결); B02 Moore 2021·B09 Gonçalves & Musen 2019 (W56 10_PAPERS 입고); W55 원문 7건; CRI ZIP·PNAS 비평 3편·ISSP 관련 원문.
 **집계 규칙**: "18개"는 항목 수이지 논문 수가 아니다(B10=2편, B11=3편). 항목이 해소되면 이 표에서 "종결"로 내리고 **새 번호를 만들지 않는다**.
 
 **2026-12-25 W70 갱신**: B10·B11 종결(B10=2편·B11=3편 모두 `10_PAPERS` 실물·SHA 확인). 활성 공백 **16 = F7/A6/B3**. 근거: `evidence/p77_w70_b10_b11_holdings_check_20261225.json`, `active/p77_w70_20261225_scout_b10_b11_gap_closures.md`.
@@ -87,6 +87,10 @@
 **2026-12-27 W71 갱신**: 워크북-원자료 대조·Appendix C 지문 법정(검증). 활성 공백 **16 = F7/A6/B3 그대로**(종결 없음, 새 번호 없음). GEO 108개 라벨 보유 셀 중 105개 재계산 일치, 단일 불일치는 `geo-gpt4` B26:D26(0/0/0 vs 재계산 1.0/0.115789/0.207547, 33 TP·0 FP·252 FN). 게재 GEO Var(d1) .113·Var(d2) .376·비율 F 3.32·p .21·Friedman 4.59·p .10은 `geo-gpt4` recall 행렬과 일치하고, 게재 GEO F(2,10)≈1.08·p=.439는 불일치(행렬 F=2.740247, p=.112480). 근거: `analysis/p77_w71_workbook_source_reconciliation_receipt.json`, `active/p77_w71_20261227_workbook_to_source_reconciliation_and_appendix_c_fingerprint_court.md`.
 
 **2026-12-29 W72 갱신**: 커밋된 영수증만으로 W71 Appendix C 지문 재계산(0.0 델타, 저장소별 14필드+통합 4비율), source↔overview 행순서 12/18열 차이에도 0.0, GEO recall 720 순열 0.0, 684개 행 부분집합 RM-ANOVA에서 게재 GEO F 1.08±.005·p .439±.0005 밴드 적중 0(최근접 F 1.071214·p .482809), 정수 df 격자(600쌍)에서 1.08의 p 밴드 적중은 (10,13) p .439223 하나뿐. 활성 공백 **16 = F7/A6/B3 그대로**. 근거: `analysis/p77_w72_receipt_only_replication_receipt.json`, `active/p77_w72_20261229_receipt_only_fingerprint_replication_and_row_order_court.md`.
+
+**2026-12-31 W73 갱신**: B04–B06 PNNL 평가 CSV 출처 법정(탐색). PNNL-38797 §3.0은 landing 경로만 기재(버전·파일명·날짜 없음). B04 ESS-DIVE v3(CC BY 4.0), B05 CC0·버전 없음, B06 노드 경로 열림(DOI·라이선스 없음), 바이트 0, 공백 변화 없음. 근거: `evidence/p77_w73_b04_b06_provenance_check_20261231.json`, `active/p77_w73_20261231_b04_b06_pnnl_evaluator_csv_provenance_court.md`.
+
+**2026-12-31 W74 갱신**: Ikeda 2025 Table 4 다중 후보 규약 법정(검증). **A10 종결**. Zenodo v1 평가파일 4개 MD5 핀 재확인, 저자 AWK(`sh-ikeda/bsllmner` 2f2bc0b0)로 MetaSRA 다중 후보 10행(오답 7·누락 3)을 not unique→미매핑 처리하면 게재 Table 4 MetaSRA 행 4/4 재현(.903361/.721477/.781768/.937086), LLM-assisted 행 4/4(.923333/.929530/.940000/.933775) → Table 4 8/8. 다중 후보를 원문 그대로 단일 CVCL로 채점하면 W51의 .867/.721/.795/.927. 정수 유일해 [215, 23, 283, 79]. 활성 공백 **16 → 15 = F7/A5/B3**(F01–F07, A02, A03, A04, A08, A12, B04–B06). A12(ontology 덤프) 잔여. 근거: `analysis/p77_w74_ikeda_table4_receipt.json`, `active/p77_w74_20261231_ikeda_table4_convention_court.md`.
 
 ---
 
