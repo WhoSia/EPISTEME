@@ -7,13 +7,13 @@ replace them; the latest user direction wins.
 ## 1. Where this lab stands
 - P77 identity review is ACTIVE; the standalone S-BIAD602 causal case is PAUSED;
   P78 and PAPER are HOLD; independent novelty is NOT CERTIFIED.
-- Latest scientific work is W74 (2026-12-31). The GigaScience artifact audit is
+- Latest scientific work is W75 (2026-12-31). The GigaScience artifact audit is
   the restart target: read `workflow/RESTART_GIGASCIENCE_AUDIT.md` (15 open
   evidence categories: F7/A5/B3 after W70 closed B10/B11 and W74 closed A10;
-  W71 reconciled the GEO workbook cells and fingerprinted Appendix C; W72
-  replicated that fingerprint from the committed W55 receipt with 0.0 delta;
-  W73 checked the B04-B06 PNNL landings without bytes; W74 reproduced Table 4
-  8/8 from the Zenodo v1 files under the authors' not-unique multi-term rule).
+  W71-W74 as recorded there; W75 found dated pre-cutoff ontology archives for
+  all 8 MetaSRA sources (A12 stays OPEN — NARROWED: authors' download date
+  unpublished) and re-checked datatecnica/GenCDE (still 404; A02 OPEN —
+  author-only)).
 - Authority: Notion P77 ledger = meaning; Google Drive = original bytes;
   GitHub = human-authored research record.
 
