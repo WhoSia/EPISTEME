@@ -1,0 +1,50 @@
+{
+  "work_item": "W74: Ikeda et al. 2025 Table 4 multi-term convention court (A10)",
+  "date": "2026-12-31",
+  "role": "Verifier",
+  "base_commit": "857d268e",
+  "inputs": {
+    "gold_standard.tsv": {"bytes": 22233, "md5": "c9edfb4bea76656a22dd095b0d1eb4d3", "sha256": "28b8fe71db19f71b4e769693336d46b806ee7cf266dd2a226da3148c120a8489"},
+    "result_metasra.tsv": {"bytes": 47781, "md5": "1b06e0478a3014fa99991d7901c16db4", "sha256": "cb2807b3fb461fa28c0afef60a9287360e5527c97f8aae049937a73540eb1540"},
+    "result_llm_assisted.tsv": {"bytes": 577624, "md5": "90a11f62706353f226c9d36d161080d8", "sha256": "c397b39863521d82adec9d553149457a78bc25d7d1d0073650f3d8410ddbc63f"},
+    "testset.json": {"bytes": 1812140, "md5": "ae35e7a975c397b13fb729d3e76adedd", "sha256": "5610f429a669ee948e16559a5d8d8f75b89765b90d8a5c19209589a7d9298949"}
+  },
+  "published": {
+    "source": "Ikeda et al. 2025 GigaScience giaf070, PMC12205978, Table 4 + Methods 'Evaluation score calculation'",
+    "table4": {"metasra": {"accuracy": "0.903", "coverage": "0.721", "precision": "0.782", "recall": "0.937"}, "llm_assisted": {"accuracy": "0.923", "coverage": "0.930", "precision": "0.940", "recall": "0.934"}}
+  },
+  "gold_totals": {"cell_line_entries": 298, "non_cell_line_entries": 302, "total": 600},
+  "metasra_raw_multi_term_scored_as_cvcl": {
+    "counts": {"missed_id": 72, "correct_blank": 280, "correct_id": 215, "unexpected_id": 22, "wrong_id": 11},
+    "metrics": {"accuracy": "0.866935", "coverage": "0.721477", "precision": "0.795455", "recall": "0.927152"},
+    "match": false
+  },
+  "metasra_not_unique_unmapped": {
+    "counts": {"missed_id": 79, "correct_blank": 283, "correct_id": 215, "unexpected_id": 19, "wrong_id": 4},
+    "metrics": {"accuracy": "0.903361", "coverage": "0.721477", "precision": "0.781768", "recall": "0.937086"},
+    "match": true
+  },
+  "llm_assisted_final_output": {
+    "counts": {"correct_id": 277, "correct_blank": 282, "missed_id": 18, "unexpected_id": 20, "wrong_id": 3},
+    "metrics": {"accuracy": "0.923333", "coverage": "0.929530", "precision": "0.940000", "recall": "0.933775"},
+    "match": true
+  },
+  "multi_term_rows": {
+    "n": 10,
+    "accessions": ["SAMN08178704", "SAMN10148309", "SAMN10391725", "SAMN12541232", "SAMN12723276", "SAMN12742334", "SAMN14655115", "SAMN20845859", "SAMN27567848", "SAMN28203109"],
+    "by_raw_category": {"unexpected_id": 3, "wrong_id": 7}
+  },
+  "implied_integer_solutions_metasra_row": [[215, 23, 283, 79]],
+  "author_awk_run": {
+    "repo": "sh-ikeda/bsllmner",
+    "commit": "2f2bc0b0bfd38729878e1e6dd47d88bb5ef392e8",
+    "blobs": ["calc_accuracy.awk 04250f685d45bb44dace7d46473da589181007cd", "calc_coverage.awk eb62ae77d2d633be8ef366c7ad59bd074a6cd17e", "metasraout2evaltable.awk 0161e99488663127111c6efb19a853e673c5151f"],
+    "metasra_raw": [0.866935, 0.795455, 0.721477, 0.927152],
+    "metasra_not_unique": [0.903361, 0.781768, 0.721477, 0.937086],
+    "llm_final_output": [0.923333, 0.94, 0.92953, 0.933775],
+    "metric_order": ["accuracy_for_CVCL", "accuracy_for_not_CVCL", "coverage_for_CVCL", "coverage_for_not_CVCL"]
+  },
+  "gap_change": "A10 closed: Table 4 MetaSRA row reproduced 4/4 and LLM row 4/4 from Zenodo v1 output under the authors' not-unique convention; 16 -> 15 = F7/A5/B3",
+  "gap_register": "15 = F7/A5/B3 (F01-F07, A02, A03, A04, A08, A12, B04, B05, B06)",
+  "not_executed": ["MetaSRA pipeline rerun", "ontology dump download (A12 stays open)", "author contact", "Supplementary Table S1 per-experiment check"]
+}
