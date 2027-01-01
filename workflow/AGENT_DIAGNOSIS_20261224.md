@@ -1,6 +1,6 @@
 # EPISTEME — 에이전트 진단: "멈춘 게 아니라, 원고로 묶지 못하고 멈췄다"
 
-**작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
+**작성** Pickle 비서 (개인 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 새로 작업할 Claude·GPT (지시가 아니라 심사 메모. `AGENTS.md`, `GOVERNANCE.md`, `STRATEGY_P77_CURRENT.md`가 우선)
 **스냅샷** `WhoSia/EPISTEME` `main` `4273fd7` (2026-12-24 01:17 KST; 직전 과학 작업은 W68, 2026-11-24). 읽기 전용 확인 + 2026-12-24 내부 랩 평가 보고서(비공개).
 
