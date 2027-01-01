@@ -3,15 +3,7 @@
   "lab": "EPISTEME",
   "ssot_repo": "WhoSia/dispatch-hub",
   "ssot_pin_sha": "41414a5ab8c87d97cf040bdbf126f54c98ce9c99",
-  "verify_cmd": [
-    "cargo test --offline --manifest-path crates/episteme-kernels/Cargo.toml",
-    "python3 -m unittest discover -s analysis -p 'test_*.py'"
-  ],
+  "verify_cmd": ["cargo test --offline --manifest-path crates/episteme-kernels/Cargo.toml", "python3 -m unittest discover -s analysis -p 'test_*.py'"],
   "lang_policy": "Python 3 stdlib (analysis/, src/, console/, workflow/), std-only Rust kernels (crates/episteme-kernels) with EPISTEME_KERNELS=0 fallback; Lean where formal",
-  "forbidden": [
-    "force-push",
-    "AI trailers (Co-Authored-By)",
-    "commits from GitHub Actions or bots",
-    "claiming a wave beyond its committed receipt"
-  ]
+  "forbidden": ["force-push", "AI trailers (Co-Authored-By)", "commits from GitHub Actions or bots", "claiming a wave beyond its committed receipt"]
 }
