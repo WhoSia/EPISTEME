@@ -1,6 +1,6 @@
 # EPISTEME — 페이퍼 인큐베이션 파이프라인 (PAPER_INCUBATION_PIPELINE)
 
-**작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
+**작성** Pickle 비서 (개인 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **사용자 지시 반영** "#2375": *"재미삼아 페이퍼를 여러 개 만들어 봐라 … 페이퍼들 중에서 좀 유망한 것들을 골라서 좀 게재를 해 보자"* — 단 **과열·쓰레기 양산 방지용 킬 기준을 반드시 포함**.
 **위치** `WhoSia/EPISTEME` `main` → `workflow/PAPER_INCUBATION_PIPELINE.md` (운영 시 `workflow/INCUBATION_LEDGER.md` 1개 장부).
 **경계** 이 파이프라인은 **내부 발산·선별 절차**다. 프로토타입은 `P78`도 정식 논문 승격도 아니다. `STRATEGY_P77_CURRENT.md`의 `P78/PAPER HOLD` 문장은 사용자 승인 없이 바꾸지 않는다. 승격(L3)은 K2 통과 + 사용자 승인으로만.
