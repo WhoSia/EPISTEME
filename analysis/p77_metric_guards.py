@@ -49,8 +49,18 @@ def ratio_metric(name, numerator, denominator):
             'value': num / den, 'defined': True, 'flag': None}
 
 
+def _finite_score(value, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(label + ' must be a finite number')
+    if not math.isfinite(value):
+        raise ValueError(label + ' must be a finite number')
+    return float(value)
+
+
 def recall_metric(hits, positives, name='recall'):
     """Return the guarded recall hits/positives (0/0 is undefined, not 0.0)."""
+    hits = _finite_nonnegative(hits, 'hits')
+    positives = _finite_nonnegative(positives, 'positives')
     if hits > positives:
         raise ValueError('hits cannot exceed positives')
     return ratio_metric(name, hits, positives)
@@ -86,10 +96,10 @@ def aggregate_defined(metrics):
     for index, metric in enumerate(metrics):
         if not isinstance(metric, dict) or 'defined' not in metric or 'value' not in metric:
             raise ValueError('each metric must be a guarded metric dict')
+        if not isinstance(metric['defined'], bool):
+            raise ValueError('defined flag must be a bool')
         if metric['defined']:
-            if not isinstance(metric['value'], (int, float)) or isinstance(metric['value'], bool):
-                raise ValueError('defined metric must carry a numeric value')
-            values.append(float(metric['value']))
+            values.append(float(_finite_nonnegative(metric['value'], 'defined metric value')))
         else:
             if metric['value'] is not None:
                 raise ValueError('undefined metric must carry value None')
@@ -112,7 +122,10 @@ def canonical_record(record):
     other input types raise TypeError.
     """
     if isinstance(record, str):
-        return record
+        try:
+            record = json.loads(record)
+        except json.JSONDecodeError as exc:
+            raise ValueError('record string must be valid JSON') from exc
     if isinstance(record, dict):
         return json.dumps(record, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
     raise TypeError('record must be a dict or a canonical JSON string')
@@ -221,11 +234,9 @@ def seed_variance_summary(scores, claimed_delta=None):
     Postcondition: n, mean, sample sd (ddof=1), min, max, spread = max - min,
     standard_error, and delta_exceeds_spread when claimed_delta is given.
     """
-    values = [float(score) for score in scores]
+    values = [_finite_score(score, 'scores') for score in scores]
     if len(values) < 2:
         raise ValueError('at least two seed scores are required')
-    if any(not math.isfinite(value) for value in values):
-        raise ValueError('scores must be finite')
     n = len(values)
     mean = sum(values) / n
     variance = sum((value - mean) ** 2 for value in values) / (n - 1)
@@ -255,11 +266,9 @@ def prompt_sensitivity_spread(rows, threshold=15.0):
         raise ValueError('threshold must be a finite nonnegative number')
     spreads = []
     for row in rows:
-        values = [float(value) for value in row]
+        values = [_finite_score(value, 'scores') for value in row]
         if len(values) < 2:
             raise ValueError('each row needs at least two prompt scores')
-        if any(not math.isfinite(value) for value in values):
-            raise ValueError('scores must be finite')
         spreads.append(max(values) - min(values))
     if not spreads:
         raise ValueError('at least one row is required')
