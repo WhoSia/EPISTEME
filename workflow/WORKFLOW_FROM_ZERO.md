@@ -1,6 +1,6 @@
 # EPISTEME 운영 워크플로우 — 처음부터 (WORKFLOW_FROM_ZERO)
 
-**작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
+**작성** Pickle 비서 (개인 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **성격** 사용자 지시(2026-12-24, "#2375": "에피스팀은 …클로드와의 연계 하나도 없을 거거든. 워크플로우를 처음부터 짜야 돼. 지침들 다 쪼개 놓고")에 따른 **EPISTEME 운영 지침 초안**.
 **위치** `WhoSia/EPISTEME` `main` → `workflow/WORKFLOW_FROM_ZERO.md`. 같은 날 `CLAUDE.md` 신설과 `AGENTS.md`의 `## Operating workflow` 포인터와 함께 배치했다.
 **전제** 이 문서는 `GOVERNANCE.md`(G-001)·`AGENTS.md`(Knowledge Inbox)·`STRATEGY_P77_CURRENT.md`·`RESEARCH_STATUS.md`를 **대체하지 않는다.** 충돌 시 그 문서들, 그 다음 최신 사용자 지시가 우선한다.
@@ -87,7 +87,7 @@
 ### 3.2 신설 제안 — Drive `AGENT_EXCHANGE` (CUBE-REV 규칙을 이식)
 - 위치: `My Drive/EPISTEME/AGENT_EXCHANGE/` (새 폴더 1개). **파일 불변(add only).**
 - 이름: `EPISTEME_[topic]_[YYYYMMDD-HHMMSS-UTC]_[claude|gpt|pickle].md`
-  - `pickle` = 김우준 님의 AI 비서(Pickle)가 쓴 제3자 메모. GPT/Claude 산출물인 척 `_claude`/`_gpt`를 붙이지 않는다.
+  - `pickle` = 개인 AI 비서(Pickle)가 쓴 제3자 메모. GPT/Claude 산출물인 척 `_claude`/`_gpt`를 붙이지 않는다.
 - 내용 머리(필수 필드): author · time(UTC) · base HEAD · result HEAD 또는 `PATCH_ONLY` · claims reviewed(claim/W 번호) · 결과+정확 조건 · evidence(해시 또는 github 경로) · failures · replay command · requested checks · next candidates.
 - **택1 원칙**: 교환 파일은 Drive, 논문 수준 결론은 Notion 원장, 실행 코드는 GitHub. **같은 내용을 세 곳에 복제하지 않는다.** Notion 접근 불가 시 보고에 "Inbox unchecked".
 
