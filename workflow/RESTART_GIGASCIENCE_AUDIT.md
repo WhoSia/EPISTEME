@@ -1,6 +1,6 @@
 # EPISTEME — GigaScience 감사 재가동 지침 (RESTART_GIGASCIENCE_AUDIT)
 
-**작성** Pickle 비서 (김우준 님의 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
+**작성** Pickle 비서 (개인 AI 비서) · 2026-12-24 10:10 KST (UTC 01:10)
 **대상 독자** EPISTEME에서 재가동을 맡는 Claude·GPT
 **위치** `WhoSia/EPISTEME` `main` → `workflow/RESTART_GIGASCIENCE_AUDIT.md`
 **현재 상태(스냅샷)** 최신 과학 작업 **W75 (2026-12-31)**; `STRATEGY_P77_CURRENT.md` = P77 identity `REVIEW ACTIVE`, S-BIAD602 독립 사례 `PAUSED`, **P78/PAPER `HOLD`**; 미해결 공백 **18개 = F7 / A6 / B5** (2026-12-25 W70: B10·B11 종결 → 활성 **16개 = F7 / A6 / B3**; 2026-12-27 W71: 활성 **16개 그대로**; 2026-12-29 W72: 활성 **16개 그대로**; 2026-12-31 W74: A10 종결 → 활성 **15개 = F7 / A5 / B3**; 2026-12-31 W75: A12 날짜 아카이브 8/8 확인·NARROWED, A02 404 재확인·저자 전용 → 활성 **15개 = F7 / A5 / B3** 그대로). 이 문서는 P77 원장 안에서 **감사 보고서**를 재가동하는 절차이지 P78 승격·새 이론 주장이 아니다.
