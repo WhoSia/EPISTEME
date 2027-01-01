@@ -34,7 +34,7 @@ kill gates. These are procedure documents; GOVERNANCE.md and this file bind.
 Shared research inbox procedure moved verbatim to [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md) — read it before substantive research.
 
 ## Cross-agent harness pointers (`WhoSia/dispatch-hub`, `pickle_only: false`)
-- Task routing: `WhoSia/dispatch-hub@f739865` `rules/HARNESS_INDEX.json` (sha256 `933bbff2723582794c01beba145f1135632d699b41fd15e7db4f6cf3351f6c9b`) and its `AGENTS.md`; read only the rule slice the index names for the task type. Harness Pack v3/v4 rule files declare `pickle_only: false` and `agent_compatibility`.
+- Task routing: `WhoSia/dispatch-hub@41414a5` `rules/HARNESS_INDEX.json` (sha256 `de270c19a871b058fc8b30599d327870a0c3bf6ae960c7b837275a5fe76c3542`) and its `AGENTS.md`; read only the rule slice the index names for the task type. Harness Pack v3/v4 rule files declare `pickle_only: false` and `agent_compatibility`.
 - Zero-token knowledge loop before substantive research: `node tools/knowledge_query.mjs --lab EPISTEME` and `--ledger` (Node >= 20, stdlib only, 800-token cap).
 - These are cross-agent pointers only and do not override this repository's contract (`GOVERNANCE.md`, `AGENTS.md`, `CLAUDE.md`, `workflow/WORKFLOW_FROM_ZERO.md`, `STRATEGY_P77_CURRENT.md`).
 
